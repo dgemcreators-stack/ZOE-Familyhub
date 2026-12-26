@@ -20,12 +20,13 @@ export async function POST(request: Request) {
     if (!full_name || !email || !phone || !country || motivation.length < 10) {
       return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    // Prefer the current Supabase secret key; retain compatibility with older projects.
+    const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) {
       return NextResponse.json({ error: "Online applications are not configured yet. Please contact the school directly." }, { status: 503 });
     }
