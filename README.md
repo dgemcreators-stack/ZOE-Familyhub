@@ -29,22 +29,21 @@ A Next.js 14 website for ZOE FAMILY HUB, using React and TypeScript.
 4. Add the Supabase project URL and server secret key to `.env.local`.
 5. Run `npm run dev` and open http://localhost:3000.
 
-## Supabase admissions setup
-1. Use your existing Supabase project.
-2. Open its SQL Editor and run the contents of `supabase/schema.sql`.
-3. In your hosting provider's server-side environment variables, set:
-   - `NEXT_PUBLIC_SUPABASE_URL` — your project's URL.
-   - `SUPABASE_SECRET_KEY` — the project's secret key.
-4. Keep `SUPABASE_SECRET_KEY` private. Never add it to client-side code, a `NEXT_PUBLIC_` variable, or a Git commit. Do not send it in chat.
-5. For older projects that still use a service-role key, `SUPABASE_SERVICE_ROLE_KEY` is also supported as a fallback.
+## Supabase setup
+Use the existing Supabase project. Run the complete `supabase/schema.sql` file in its SQL Editor. It creates the applications, contact enquiries and administrator allow-list tables, with row-level security policies.
 
-The application endpoint validates submitted fields server-side and stores applications in the `applications` table. The form returns a setup message until the project URL, server secret, and SQL schema are configured.
+Set these environment variables on the server:
+- `NEXT_PUBLIC_SUPABASE_URL` — project URL.
+- `SUPABASE_SECRET_KEY` — private project secret key.
+
+For older projects, `SUPABASE_SERVICE_ROLE_KEY` is supported as a fallback. Never put either secret key in client-side code, a `NEXT_PUBLIC_` variable, GitHub, or chat.
+
+The application form writes to `applications`; the contact form writes to `contact_enquiries`. Both use server routes and require the database schema and server environment variables to be configured.
 
 ## Admin workspace
-The `/admin` workspace and its sub-pages are preview interfaces only. They contain no applicant records and do not provide live management actions. The SQL schema includes an `admin_users` allow-list and administrator-only read/update policies for applications. Supabase Auth, server-side session verification, and adding an authorised user UUID to the allow-list must be completed before enabling live administration. Do not expose applicant data through a public dashboard.
+The `/admin` workspace and sub-pages are currently setup previews. They do not show applicant records or provide live management actions. The schema includes an `admin_users` allow-list and administrator-only policies. Supabase Auth, server-side session verification and authorised administrator setup are still required before live administration can be enabled. Do not expose applicant data through a public dashboard.
 
 ## Current limitations
-- This repository has not yet been deployed or run through a production build.
-- The contact form is still a front-end demonstration and does not send messages.
+- The repository has not yet been deployed or verified with a production build.
 - Admin authentication and live content management are not connected yet.
 - Programme dates, fees, entry requirements, leadership names and official contact details have not been invented; add them only after confirmation.
