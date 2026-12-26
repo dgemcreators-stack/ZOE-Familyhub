@@ -1,32 +1,4 @@
-import Link from "next/link";
-
-export default function AdminSectionPage() {
-  return (
-    <main className="admin-shell">
-      <aside className="admin-sidebar">
-        <Link href="/" className="admin-brand"><span className="admin-brand-mark">Z</span><span>ZOE FAMILY HUB<small>ADMINISTRATION</small></span></Link>
-        <p className="admin-nav-label">WORKSPACE</p>
-        <Link className="admin-nav-item" href="/admin">Overview</Link>
-        <Link className="admin-nav-item " href="/admin/applications">Applications</Link>
-        <Link className="admin-nav-item " href="/admin/programmes">Programmes</Link>
-        <Link className="admin-nav-item " href="/admin/announcements">Announcements</Link>
-        <Link className="admin-nav-item active" href="/admin/content">Website content</Link>
-        <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Setup preview<br /><small>Secure access not connected</small></div>
-      </aside>
-      <section className="admin-main">
-        <header className="admin-topbar"><div><span className="admin-kicker">CONTENT MANAGEMENT</span><h1>Website content</h1></div><Link className="admin-view-site" href="/admin">← Dashboard</Link></header>
-        <div className="admin-notice"><strong>Preview only</strong><span>This page is a planning view. Website text is not editable or publishable from this screen yet.</span></div>
-        
-        <section className="admin-section"><div className="admin-section-heading"><div><span className="admin-kicker">PUBLIC WEBSITE</span><h2>Content areas</h2></div></div>
-          <div className="admin-management-grid">
-            <article className="admin-management-card"><div className="admin-card-top"><span className="admin-card-icon">H</span><span className="admin-pill">Current page</span></div><h3>Homepage</h3><p>Welcome message, vision, institutional cards and calls to action.</p><Link href="/">Preview homepage ↗</Link></article>
-            <article className="admin-management-card"><div className="admin-card-top"><span className="admin-card-icon">Z</span><span className="admin-pill">Current page</span></div><h3>Love & Marriage</h3><p>Institution overview, admissions information and learning journey.</p><Link href="/zesolam">Preview page ↗</Link></article>
-            <article className="admin-management-card"><div className="admin-card-top"><span className="admin-card-icon">F</span><span className="admin-pill">Coming soon</span></div><h3>Fellowship</h3><p>Public institution introduction and launch status.</p><Link href="/fellowship">Preview page ↗</Link></article>
-            <article className="admin-management-card"><div className="admin-card-top"><span className="admin-card-icon">M</span><span className="admin-pill">Coming soon</span></div><h3>School of Ministry</h3><p>Public institution introduction and launch status.</p><Link href="/ministry">Preview page ↗</Link></article>
-          </div>
-        </section>
-        <footer className="admin-footer">ZOE FAMILY HUB · ADMINISTRATION PREVIEW <Link href="/">Return to public website</Link></footer>
-      </section>
-    </main>
-  );
-}
+"use client";
+import Link from "next/link";import {useEffect,useState} from "react";
+type Item={content_key:string;title:string;body:string;updated_at:string};
+export default function ContentPage(){const [items,setItems]=useState<Item[]>([]);const [error,setError]=useState("");const [busy,setBusy]=useState(true);const [saving,setSaving]=useState("");async function load(){setBusy(true);setError("");try{const r=await fetch("/api/admin/content",{cache:"no-store"});const d=await r.json();if(r.status===401||r.status===403){window.location.href="/admin/login";return;}if(!r.ok)throw new Error(d.error||"Could not load content.");setItems(d.content||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load content.");}finally{setBusy(false);}}useEffect(()=>{void load();},[]);function edit(key:string,field:"title"|"body",value:string){setItems(a=>a.map(x=>x.content_key===key?{...x,[field]:value}:x));}async function save(x:Item){setSaving(x.content_key);setError("");try{const r=await fetch("/api/admin/content",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(x)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Save failed.");}catch(e){setError(e instanceof Error?e.message:"Save failed.");}finally{setSaving("");}}return <main className="admin-shell"><aside className="admin-sidebar"><Link href="/" className="admin-brand"><span className="admin-brand-mark">Z</span><span>ZOE FAMILY HUB<small>ADMINISTRATION</small></span></Link><p className="admin-nav-label">WORKSPACE</p><Link className="admin-nav-item" href="/admin">Overview</Link><Link className="admin-nav-item" href="/admin/applications">Applications</Link><Link className="admin-nav-item" href="/admin/enquiries">Contact enquiries</Link><Link className="admin-nav-item" href="/admin/programmes">Programmes</Link><Link className="admin-nav-item" href="/admin/announcements">Announcements</Link><Link className="admin-nav-item active" href="/admin/content">Website content</Link><div className="admin-sidebar-bottom">Secure administrator session</div></aside><section className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">CONTENT MANAGEMENT</span><h1>Website content</h1></div><button className="admin-view-site" onClick={()=>void load()}>Refresh</button></header>{error&&<div className="admin-notice" role="alert">{error}</div>}<section className="admin-section"><div className="admin-section-heading"><div><span className="admin-kicker">EDITABLE CONTENT</span><h2>Website text entries</h2></div></div>{busy?<p>Loading content…</p>:items.map(x=><article className="admin-management-card" key={x.content_key} style={{display:"grid",gap:12,marginBottom:14}}><small>{x.content_key}</small><label>Section title<input value={x.title} onChange={e=>edit(x.content_key,"title",e.target.value)}/></label><label>Text<textarea rows={4} value={x.body} onChange={e=>edit(x.content_key,"body",e.target.value)}/></label><div><button className="admin-view-site" disabled={saving===x.content_key} onClick={()=>void save(x)}>{saving===x.content_key?"Saving…":"Save changes"}</button></div></article>)}</section><footer className="admin-footer">ZOE FAMILY HUB · SECURE ADMINISTRATION <Link href="/">Return to public website</Link></footer></section></main>}
