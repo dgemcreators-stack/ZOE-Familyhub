@@ -39,12 +39,14 @@ create table if not exists public.admin_users (
 alter table public.admin_users enable row level security;
 
 -- An authenticated user can see only their own allow-list entry.
+drop policy if exists "Admins can read their own access record" on public.admin_users;
 create policy "Admins can read their own access record"
   on public.admin_users for select
   to authenticated
   using (auth.uid() = user_id);
 
 -- Only allow-listed administrators may read application records.
+drop policy if exists "Admins can view applications" on public.applications;
 create policy "Admins can view applications"
   on public.applications for select
   to authenticated
@@ -56,6 +58,7 @@ create policy "Admins can view applications"
   );
 
 -- Only allow-listed administrators may update application review status.
+drop policy if exists "Admins can update applications" on public.applications;
 create policy "Admins can update applications"
   on public.applications for update
   to authenticated
