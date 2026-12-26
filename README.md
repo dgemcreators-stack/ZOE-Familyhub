@@ -15,6 +15,7 @@ A Next.js 14 website for ZOE FAMILY HUB, using React and TypeScript.
 - Fellowship (coming soon): `/fellowship`
 - School of Ministry (coming soon): `/ministry`
 - Contact: `/contact`
+- Admin workspace design preview: `/admin`
 
 ## Run locally
 1. Install Node.js LTS.
@@ -32,10 +33,13 @@ A Next.js 14 website for ZOE FAMILY HUB, using React and TypeScript.
    - `SUPABASE_SERVICE_ROLE_KEY`
 5. Keep the service-role key secret. Never use a `NEXT_PUBLIC_` prefix for it.
 
-The application endpoint validates the submitted fields server-side and stores applications in the `applications` table. The form will return a setup message until Supabase credentials and the SQL schema are configured.
+The application endpoint validates submitted fields server-side and stores applications in the `applications` table. The form returns a setup message until Supabase credentials and the SQL schema are configured.
+
+## Admin workspace
+The `/admin` route is currently a visual preview only. It contains no applicant records and does not provide live management actions. Secure Supabase Auth, an authorised admin role, and row-level security policies must be implemented before enabling live administration. Do not expose applicant data through a public dashboard.
 
 ## Current limitations
 - This repository has not yet been deployed or run through a production build.
 - The contact form is still a front-end demonstration and does not send messages.
-- An authenticated admin dashboard, email notifications, and content management still need to be built.
+- Admin authentication and live content management are not connected yet.
 - Programme dates, fees, entry requirements, leadership names and official contact details have not been invented; add them only after confirmation.
