@@ -8,7 +8,7 @@ const institutions = [
   { number: "03", title: "ZOE EXPERIENCE SCHOOL OF MINISTRY", short: "A place for spiritual formation, ministry learning, leadership development and service.", href: "/ministry", action: "Coming soon", status: "COMING SOON", available: false }
 ];
 
-export default function HomePage() {
+export default async function HomePage() {\n  const site = await getPublicSiteContent();\n  const intro = getContentText(site.content, "homepage_intro", "A centre for learning, spiritual growth, family development and purposeful living.");
   return <PageShell>
     <main>
       <section className="hero"><div className="container">
