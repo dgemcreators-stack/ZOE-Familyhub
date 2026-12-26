@@ -6,6 +6,6 @@ export default function SiteHeader() {
     <nav className="nav-links" aria-label="Main navigation">
       <Link href="/">Home</Link><Link href="/about">About</Link><Link href="/zesolam">Love & Marriage</Link><Link href="/fellowship">Fellowship · Soon</Link><Link href="/ministry">Ministry · Soon</Link><Link href="/contact">Contact</Link>
     </nav>
-    <Link className="nav-cta" href="/contact">Get in touch</Link>
+    <Link className="nav-cta" href="/apply">Apply to ZESOLAM</Link>
   </div></header>;
 }
