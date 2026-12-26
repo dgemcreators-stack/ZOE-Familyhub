@@ -8,7 +8,9 @@ const institutions = [
   { number: "03", title: "ZOE EXPERIENCE SCHOOL OF MINISTRY", short: "A place for spiritual formation, ministry learning, leadership development and service.", href: "/ministry", action: "Coming soon", status: "COMING SOON", available: false }
 ];
 
-export default async function HomePage() {\n  const site = await getPublicSiteContent();\n  const intro = getContentText(site.content, "homepage_intro", "A centre for learning, spiritual growth, family development and purposeful living.");
+export default async function HomePage() {
+  const site = await getPublicSiteContent();
+  const intro = getContentText(site.content, "homepage_intro", "A centre for learning, spiritual growth, family development and purposeful living.");
   return <PageShell>
     <main>
       <section className="hero"><div className="container">
@@ -17,7 +19,8 @@ export default async function HomePage() {\n  const site = await getPublicSiteCo
         <p>{intro} Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
         <div className="hero-actions"><Link className="button-gold" href="/about">Discover our vision</Link><Link className="button-outline" href="#institutions">Explore our institutions</Link></div>
       </div></section>
-      {site.announcements.length > 0 && <section className="section" style={{paddingTop:28,paddingBottom:28}}><div className="container"><div className="eyebrow">LATEST ANNOUNCEMENTS</div><div className="cards">{site.announcements.map(item => <article className="card" key={item.id}><h3>{item.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{item.body}</p></article>)}</div></div></section>}\n      <section className="section"><div className="container intro-grid">
+      {site.announcements.length > 0 && <section className="section" style={{paddingTop:28,paddingBottom:28}}><div className="container"><div className="eyebrow">LATEST ANNOUNCEMENTS</div><div className="cards">{site.announcements.map(item => <article className="card" key={item.id}><h3>{item.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{item.body}</p></article>)}</div></div></section>}
+      <section className="section"><div className="container intro-grid">
         <div className="section-heading"><div className="eyebrow">About the hub</div><h2>Growing people. Strengthening families. Equipping purpose.</h2><p>ZOE FAMILY HUB brings together learning, spiritual development and community in one connected vision. Through its three expressions, the Hub is designed to support growth at every stage of life and service.</p><Link className="text-link" href="/about">Learn about our vision →</Link></div>
         <div className="intro-panel"><strong>One vision.<br/>Three expressions.</strong><p>Education, formation and fellowship working together to nurture purposeful living and stronger communities.</p></div>
       </div></section>
