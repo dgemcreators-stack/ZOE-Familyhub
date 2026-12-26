@@ -1,6 +1,8 @@
 import PageShell from "../../components/PageShell";
 import { getPublicSiteContent, getContentText } from "../../lib/public-content";
 
+export const dynamic = "force-dynamic";
+
 export default async function AboutPage() {
   const site = await getPublicSiteContent();
   const intro = getContentText(site.content, "about_intro", "ZOE FAMILY HUB brings together learning, spiritual growth and family development.");
