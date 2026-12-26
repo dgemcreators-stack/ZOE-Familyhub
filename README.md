@@ -9,6 +9,7 @@ A Next.js 14 website for ZOE FAMILY HUB, using React and TypeScript.
 
 ## Pages
 - Home and About
+- Branded not-found, loading and error states
 - ZESOLAM information: `/zesolam`
 - ZESOLAM application: `/apply`
 - Admissions information: `/admissions`
