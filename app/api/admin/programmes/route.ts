@@ -21,10 +21,13 @@ export async function PATCH(request: Request) {
     const id = typeof body.id === "string" ? body.id : "";
     const name = typeof body.name === "string" ? body.name.trim().slice(0, 160) : "";
     const description = typeof body.description === "string" ? body.description.trim().slice(0, 1200) : "";
-    const status = body.status;
-    if (!id || !name || !["active", "coming_soon"].includes(status)) {
-      return NextResponse.json({ error: "Enter an institution name and choose a valid availability status." }, { status: 400 });
+    if (!id || !name) {
+      return NextResponse.json({ error: "Enter a valid institution name." }, { status: 400 });
     }
+    const { data: existing, error: lookupError } = await auth.supabase.from("institutions")
+      .select("institution_key").eq("id", id).maybeSingle();
+    if (lookupError || !existing) return NextResponse.json({ error: "Institution record not found." }, { status: 404 });
+    const status = existing.institution_key === "zesolam" ? "active" : "coming_soon";
     const { error } = await auth.supabase.from("institutions")
       .update({ name, description, status, updated_at: new Date().toISOString() })
       .eq("id", id);
