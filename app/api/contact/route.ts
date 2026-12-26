@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     if (!full_name || !email || message.length < 10) {
       return NextResponse.json({ error: "Please complete all fields and write a message of at least 10 characters." }, { status: 400 });
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
