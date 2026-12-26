@@ -127,3 +127,17 @@ button, input, textarea { font: inherit; }
 .admin-footer a{color:#80633b}
 @media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{min-height:auto;padding:16px 18px}.admin-nav-label,.admin-nav-item,.admin-sidebar-bottom{display:none}.admin-main{padding:24px 16px}.admin-topbar h1{font-size:29px}.admin-notice{display:block}.admin-notice strong{display:block;margin-bottom:5px}.admin-management-grid{grid-template-columns:1fr}.admin-institutions{padding:16px}.admin-institution-row{align-items:flex-start}.admin-institution-row div{align-items:flex-start}.admin-institution-row span{line-height:1.6}.admin-date{display:none}.admin-footer{flex-direction:column}}
+
+
+/* Administrator sign-in */
+.admin-login-page{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 70% 15%,#34425a 0%,#111b2e 58%);color:var(--ink)}
+.admin-login-card{width:min(100%,460px);background:#fff;padding:clamp(26px,6vw,44px);border:1px solid rgba(197,164,109,.5);box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.admin-login-brand{color:var(--navy);margin-bottom:38px}
+.admin-login-card h1{font:34px Georgia,serif;color:var(--navy);margin:12px 0}
+.admin-login-card>p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:24px}
+.admin-login-card label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:17px 0 7px}
+.admin-login-card input{width:100%;padding:13px;border:1px solid #ddd7cc;background:#fcfbf8;color:var(--ink);outline-color:var(--gold)}
+.admin-login-button{width:100%;text-align:center;margin-top:22px;cursor:pointer}
+.admin-login-button:disabled{opacity:.6;cursor:wait}
+.admin-login-back{display:block;text-align:center;color:#80633b;font-size:12px;margin-top:22px}
+.admin-management-card select{padding:8px 10px;border:1px solid #ddd7cc;background:#fcfbf8;color:var(--ink);margin-left:6px;text-transform:capitalize}
