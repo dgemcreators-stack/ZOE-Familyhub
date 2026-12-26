@@ -1,0 +1,34 @@
+import Link from "next/link";
+import PageShell from "../components/PageShell";
+
+const institutions = [
+  { number: "01", title: "Zoe Experience School of Love and Marriage", short: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.", href: "/zesolam", action: "Explore ZESOLAM" },
+  { number: "02", title: "Zoe Experience School of Ministry", short: "A place for spiritual formation, ministry learning, leadership development and service.", href: "/ministry", action: "Explore the School" },
+  { number: "03", title: "Zoe Experience Fellowship", short: "A community for connection, fellowship, encouragement, growth and shared experiences.", href: "/fellowship", action: "Discover Fellowship" }
+];
+
+export default function HomePage() {
+  return <PageShell>
+    <main>
+      <section className="hero"><div className="container">
+        <div className="eyebrow">One vision · Three expressions</div>
+        <h1>WELCOME TO <em>ZOE</em><br/>FAMILY HUB</h1>
+        <p>A centre for learning, spiritual growth, family development and purposeful living. Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
+        <div className="hero-actions"><Link className="button-gold" href="/about">Discover our vision</Link><Link className="button-outline" href="#institutions">Explore our institutions</Link></div>
+      </div></section>
+      <section className="section"><div className="container intro-grid">
+        <div className="section-heading"><div className="eyebrow">About the hub</div><h2>Growing people. Strengthening families. Equipping purpose.</h2><p>ZOE FAMILY HUB brings together learning, spiritual development and community in one connected vision. Through its three expressions, the Hub is designed to support growth at every stage of life and service.</p><Link className="text-link" href="/about">Learn about our vision →</Link></div>
+        <div className="intro-panel"><strong>One vision.<br/>Three expressions.</strong><p>Education, formation and fellowship working together to nurture purposeful living and stronger communities.</p></div>
+      </div></section>
+      <section className="section" id="institutions" style={{background:"#f0ede6"}}><div className="container">
+        <div className="section-heading"><div className="eyebrow">Our institutions</div><h2>Three expressions. One shared purpose.</h2><p>Explore the institutions that make up ZOE FAMILY HUB.</p></div>
+        <div className="cards">{institutions.map(item => <article className="card" key={item.number}><div className="card-number">{item.number}</div><h3>{item.title}</h3><p>{item.short}</p><Link className="text-link" href={item.href}>{item.action} →</Link></article>)}</div>
+      </div></section>
+      <section className="section dark-section"><div className="container">
+        <div className="section-heading"><div className="eyebrow">Our shared commitment</div><h2>A place to learn, become and belong.</h2><p>Every expression of the Hub contributes to a wider journey of meaningful growth.</p></div>
+        <div className="values"><div className="value"><h3>Learning</h3><p>Build understanding through intentional teaching, guided discovery and practical development.</p></div><div className="value"><h3>Growth</h3><p>Encourage spiritual, personal and relational maturity through a supportive environment.</p></div><div className="value"><h3>Purpose</h3><p>Equip people to contribute positively to their families, communities and areas of service.</p></div></div>
+      </div></section>
+      <section className="section"><div className="container" style={{textAlign:"center"}}><div className="eyebrow">Take the next step</div><div className="section-heading" style={{margin:"12px auto 28px"}}><h2>Find your place in the ZOE FAMILY HUB journey.</h2><p>Explore an institution or contact the team for verified programme and participation information.</p></div><Link className="button-gold" href="/contact">Contact the Hub</Link></div></section>
+    </main>
+  </PageShell>;
+}
