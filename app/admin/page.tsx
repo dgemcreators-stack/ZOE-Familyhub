@@ -8,7 +8,8 @@ const stats = [
 ];
 
 const sections = [
-  { title: "Applications", detail: "Review applicant details, update application status and follow up securely.", status: "Database connection pending", href: "/admin/applications" },
+  { title: "Applications", detail: "Review applicant details, update application status and follow up securely.", status: "Secure sign-in required", href: "/admin/applications" },
+  { title: "Contact enquiries", detail: "Read website messages and update their follow-up status.", status: "Secure inbox", href: "/admin/enquiries" },
   { title: "Programmes", detail: "Manage institution information and programme launch status.", status: "Preview", href: "/admin/programmes" },
   { title: "Announcements", detail: "Prepare notices for admissions, events and important updates.", status: "Preview", href: "/admin/announcements" },
   { title: "Website content", detail: "Plan updates to homepage text, institutional pages and FAQs.", status: "Preview", href: "/admin/content" }
