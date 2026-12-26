@@ -1,27 +1,15 @@
-import Link from "next/link";
+"use client";
 
-export default function AdminSectionPage() {
-  return (
-    <main className="admin-shell">
-      <aside className="admin-sidebar">
-        <Link href="/" className="admin-brand"><span className="admin-brand-mark">Z</span><span>ZOE FAMILY HUB<small>ADMINISTRATION</small></span></Link>
-        <p className="admin-nav-label">WORKSPACE</p>
-        <Link className="admin-nav-item" href="/admin">Overview</Link>
-        <Link className="admin-nav-item " href="/admin/applications">Applications</Link>
-        <Link className="admin-nav-item " href="/admin/programmes">Programmes</Link>
-        <Link className="admin-nav-item active" href="/admin/announcements">Announcements</Link>
-        <Link className="admin-nav-item " href="/admin/content">Website content</Link>
-        <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Setup preview<br /><small>Secure access not connected</small></div>
-      </aside>
-      <section className="admin-main">
-        <header className="admin-topbar"><div><span className="admin-kicker">COMMUNICATIONS</span><h1>Announcements</h1></div><Link className="admin-view-site" href="/admin">← Dashboard</Link></header>
-        <div className="admin-notice"><strong>Preview only</strong><span>This area is prepared for future notices. No announcement can be published or sent from this preview.</span></div>
-        
-        <section className="admin-section"><div className="admin-section-heading"><div><span className="admin-kicker">NOTICE BOARD</span><h2>Announcement workspace</h2></div></div>
-          <div className="admin-empty-state"><span className="admin-empty-icon">N</span><h2>No announcements have been published here</h2><p>When connected, authorised administrators can prepare and schedule public updates for the website.</p><div className="admin-empty-steps"><b>Planned publishing fields</b><span>Announcement title and message</span><span>Audience and publication status</span><span>Publish date and expiry date</span><span>Preview before publishing</span></div></div>
-        </section>
-        <footer className="admin-footer">ZOE FAMILY HUB · ADMINISTRATION PREVIEW <Link href="/">Return to public website</Link></footer>
-      </section>
-    </main>
-  );
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type Announcement = { id: string; title: string; body: string; status: "draft" | "published"; created_at: string };
+export default function AnnouncementsPage() {
+  const [items,setItems]=useState<Announcement[]>([]); const [title,setTitle]=useState(""); const [body,setBody]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(true); const [saving,setSaving]=useState(false);
+  async function load(){setBusy(true);setError("");try{const r=await fetch("/api/admin/announcements",{cache:"no-store"});const d=await r.json();if(r.status===401||r.status===403){window.location.href="/admin/login";return;}if(!r.ok)throw new Error(d.error||"Could not load announcements.");setItems(d.announcements||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load announcements.");}finally{setBusy(false);}}
+  useEffect(()=>{void load();},[]);
+  async function create(e:React.FormEvent){e.preventDefault();setSaving(true);setError("");try{const r=await fetch("/api/admin/announcements",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,body})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not save announcement.");setTitle("");setBody("");await load();}catch(e){setError(e instanceof Error?e.message:"Could not save announcement.");}finally{setSaving(false);}}
+  async function changeStatus(id:string,status:"draft"|"published"){const r=await fetch("/api/admin/announcements",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,status})});const d=await r.json();if(!r.ok){setError(d.error||"Update failed.");return;}setItems(a=>a.map(x=>x.id===id?{...x,status}:x));}
+  async function remove(id:string){if(!window.confirm("Delete this announcement?"))return;const r=await fetch("/api/admin/announcements",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});const d=await r.json();if(!r.ok){setError(d.error||"Delete failed.");return;}setItems(a=>a.filter(x=>x.id!==id));}
+  return <main className="admin-shell"><aside className="admin-sidebar"><Link href="/" className="admin-brand"><span className="admin-brand-mark">Z</span><span>ZOE FAMILY HUB<small>ADMINISTRATION</small></span></Link><p className="admin-nav-label">WORKSPACE</p><Link className="admin-nav-item" href="/admin">Overview</Link><Link className="admin-nav-item" href="/admin/applications">Applications</Link><Link className="admin-nav-item" href="/admin/enquiries">Contact enquiries</Link><Link className="admin-nav-item" href="/admin/programmes">Programmes</Link><Link className="admin-nav-item active" href="/admin/announcements">Announcements</Link><Link className="admin-nav-item" href="/admin/content">Website content</Link><div className="admin-sidebar-bottom">Secure administrator session</div></aside><section className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">COMMUNICATIONS</span><h1>Announcements</h1></div><div style={{display:"flex",gap:10}}><button className="admin-view-site" onClick={()=>void load()}>Refresh</button><button className="admin-view-site" onClick={async()=>{await fetch("/api/admin/logout",{method:"POST"});window.location.href="/admin/login";}}>Sign out</button></div></header>{error&&<div className="admin-notice" role="alert">{error}</div>}<section className="admin-section"><div className="admin-section-heading"><div><span className="admin-kicker">CREATE NOTICE</span><h2>New announcement</h2></div></div><form onSubmit={create} className="admin-management-card" style={{display:"grid",gap:12}}><label>Title<input required maxLength={160} value={title} onChange={e=>setTitle(e.target.value)} /></label><label>Message<textarea required minLength={5} maxLength={5000} rows={5} value={body} onChange={e=>setBody(e.target.value)} /></label><div><button className="admin-view-site" disabled={saving}>{saving?"Saving…":"Save as draft"}</button></div></form></section><section className="admin-section"><div className="admin-section-heading"><div><span className="admin-kicker">NOTICE BOARD</span><h2>Saved announcements</h2></div><span className="admin-pill">{items.length} items</span></div>{busy?<p>Loading…</p>:items.length===0?<div className="admin-empty-state"><h2>No announcements yet</h2><p>Create a draft above. Publish it when it is ready for the public website.</p></div>:<div style={{display:"grid",gap:14}}>{items.map(x=><article className="admin-management-card" key={x.id}><div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}><div><h3>{x.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{x.body}</p><small>{new Date(x.created_at).toLocaleString()}</small></div><label>Status <select value={x.status} onChange={e=>void changeStatus(x.id,e.target.value as "draft"|"published")}><option value="draft">Draft</option><option value="published">Published</option></select></label></div><button className="admin-view-site" onClick={()=>void remove(x.id)}>Delete</button></article>)}</div>}</section><footer className="admin-footer">ZOE FAMILY HUB · SECURE ADMINISTRATION <Link href="/">Return to public website</Link></footer></section></main>;
 }
