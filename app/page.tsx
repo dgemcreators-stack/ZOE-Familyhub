@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageShell from "../components/PageShell";
+import { getPublicSiteContent, getContentText } from "../lib/public-content";
 
 const institutions = [
   { number: "01", title: "ZOE EXPERIENCE SCHOOL OF LOVE AND MARRIAGE", short: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.", href: "/zesolam", action: "Explore ZESOLAM", status: "NOW OPEN", available: true },
@@ -13,10 +14,10 @@ export default function HomePage() {
       <section className="hero"><div className="container">
         <div className="eyebrow">One vision · Three expressions</div>
         <h1>WELCOME TO <em>ZOE</em><br/>FAMILY HUB</h1>
-        <p>A centre for learning, spiritual growth, family development and purposeful living. Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
+        <p>{intro} Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
         <div className="hero-actions"><Link className="button-gold" href="/about">Discover our vision</Link><Link className="button-outline" href="#institutions">Explore our institutions</Link></div>
       </div></section>
-      <section className="section"><div className="container intro-grid">
+      {site.announcements.length > 0 && <section className="section" style={{paddingTop:28,paddingBottom:28}}><div className="container"><div className="eyebrow">LATEST ANNOUNCEMENTS</div><div className="cards">{site.announcements.map(item => <article className="card" key={item.id}><h3>{item.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{item.body}</p></article>)}</div></div></section>}\n      <section className="section"><div className="container intro-grid">
         <div className="section-heading"><div className="eyebrow">About the hub</div><h2>Growing people. Strengthening families. Equipping purpose.</h2><p>ZOE FAMILY HUB brings together learning, spiritual development and community in one connected vision. Through its three expressions, the Hub is designed to support growth at every stage of life and service.</p><Link className="text-link" href="/about">Learn about our vision →</Link></div>
         <div className="intro-panel"><strong>One vision.<br/>Three expressions.</strong><p>Education, formation and fellowship working together to nurture purposeful living and stronger communities.</p></div>
       </div></section>
