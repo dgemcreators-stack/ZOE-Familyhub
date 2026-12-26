@@ -8,10 +8,10 @@ const stats = [
 ];
 
 const sections = [
-  { title: "Applications", detail: "Review applicant details, update application status and follow up securely.", status: "Database connection pending", href: "/apply" },
-  { title: "Programmes", detail: "Manage institution information and programme launch status.", status: "Preview", href: "/zesolam" },
-  { title: "Announcements", detail: "Prepare notices for admissions, events and important updates.", status: "Coming next", href: "/contact" },
-  { title: "Website content", detail: "Plan updates to homepage text, institutional pages and FAQs.", status: "Coming next", href: "/" }
+  { title: "Applications", detail: "Review applicant details, update application status and follow up securely.", status: "Database connection pending", href: "/admin/applications" },
+  { title: "Programmes", detail: "Manage institution information and programme launch status.", status: "Preview", href: "/admin/programmes" },
+  { title: "Announcements", detail: "Prepare notices for admissions, events and important updates.", status: "Preview", href: "/admin/announcements" },
+  { title: "Website content", detail: "Plan updates to homepage text, institutional pages and FAQs.", status: "Preview", href: "/admin/content" }
 ];
 
 export default function AdminPage() {
@@ -21,14 +21,16 @@ export default function AdminPage() {
         <Link href="/" className="admin-brand"><span className="admin-brand-mark">Z</span><span>ZOE FAMILY HUB<small>ADMINISTRATION</small></span></Link>
         <p className="admin-nav-label">WORKSPACE</p>
         <a className="admin-nav-item active" href="#overview">Overview</a>
-        <a className="admin-nav-item" href="#management">Management</a>
-        <a className="admin-nav-item" href="#quick-links">Website links</a>
+        <Link className="admin-nav-item" href="/admin/applications">Applications</Link>
+        <Link className="admin-nav-item" href="/admin/programmes">Programmes</Link>
+        <Link className="admin-nav-item" href="/admin/announcements">Announcements</Link>
+        <Link className="admin-nav-item" href="/admin/content">Website content</Link>
         <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Setup preview<br /><small>Secure access not connected</small></div>
       </aside>
       <section className="admin-main">
         <header className="admin-topbar">
           <div><span className="admin-kicker">ZOE FAMILY HUB</span><h1>Admin workspace</h1></div>
-          <Link className="admin-view-site" href="/">View website ↗</Link>
+          <div className="admin-top-actions"><Link className="admin-view-site" href="/admin/login">Admin sign-in setup</Link><Link className="admin-view-site" href="/">View website ↗</Link></div>
         </header>
         <div className="admin-notice"><strong>Setup preview</strong><span>This is the dashboard design only. No applicant records are shown or stored here. Connect Supabase and configure an authorised admin account before using live administration.</span></div>
         <section id="overview" className="admin-section">
