@@ -69,3 +69,37 @@ create policy "Admins can update contact enquiries"
 
 -- Public visitors have no direct table access. Both forms submit through
 -- server routes using a server-only Supabase secret key.
+
+
+-- Publishing tools: announcements and editable website content.
+create table if not exists public.announcements (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  body text not null,
+  status text not null default 'draft' check (status in ('draft', 'published')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.announcements enable row level security;
+drop policy if exists "Public can read published announcements" on public.announcements;
+create policy "Public can read published announcements" on public.announcements for select to anon, authenticated using (status = 'published');
+drop policy if exists "Admins can manage announcements" on public.announcements;
+create policy "Admins can manage announcements" on public.announcements for all to authenticated using (exists (select 1 from public.admin_users where admin_users.user_id = auth.uid())) with check (exists (select 1 from public.admin_users where admin_users.user_id = auth.uid()));
+
+create table if not exists public.website_content (
+  content_key text primary key,
+  title text not null,
+  body text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.website_content enable row level security;
+drop policy if exists "Public can read website content" on public.website_content;
+create policy "Public can read website content" on public.website_content for select to anon, authenticated using (true);
+drop policy if exists "Admins can manage website content" on public.website_content;
+create policy "Admins can manage website content" on public.website_content for all to authenticated using (exists (select 1 from public.admin_users where admin_users.user_id = auth.uid())) with check (exists (select 1 from public.admin_users where admin_users.user_id = auth.uid()));
+
+insert into public.website_content (content_key, title, body) values
+('homepage_intro', 'Homepage introduction', 'A Centre for Learning, Spiritual Growth, Family Development and Purposeful Living.'),
+('about_intro', 'About ZOE Family Hub', 'ZOE FAMILY HUB brings together learning, spiritual growth and family development.'),
+('zesolam_intro', 'School of Love and Marriage introduction', 'ZOE EXPERIENCE SCHOOL OF LOVE AND MARRIAGE')
+on conflict (content_key) do nothing;
