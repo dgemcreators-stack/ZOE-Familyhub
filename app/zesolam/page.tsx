@@ -2,6 +2,8 @@ import Link from "next/link";
 import PageShell from "../../components/PageShell";
 import { getPublicSiteContent, getContentText } from "../../lib/public-content";
 
+export const dynamic = "force-dynamic";
+
 export default async function ZesolamPage() {
   const site = await getPublicSiteContent();
   const intro = getContentText(site.content, "zesolam_intro", "ZOE EXPERIENCE SCHOOL OF LOVE AND MARRIAGE (ZESOLAM) is the first active institution of ZOE FAMILY HUB.");
