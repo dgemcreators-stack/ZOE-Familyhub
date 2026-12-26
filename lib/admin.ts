@@ -12,7 +12,8 @@ export function getAdminSupabase() {
 }
 
 export async function requireAdmin() {
-  const token = cookies().get(ADMIN_COOKIE)?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_COOKIE)?.value;
   if (!token) return { error: NextResponse.json({ error: "Please sign in." }, { status: 401 }) };
 
   const supabase = getAdminSupabase();
