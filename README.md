@@ -16,12 +16,12 @@ A Next.js 14 website for ZOE FAMILY HUB, using React and TypeScript.
 - Fellowship (coming soon): `/fellowship`
 - School of Ministry (coming soon): `/ministry`
 - Contact: `/contact`
-- Admin workspace overview: `/admin`
+- Protected admin workspace with live statistics: `/admin`
 - Admin applications workspace: `/admin/applications`
 - Admin contact enquiries: `/admin/enquiries`
 - Admin institution manager preview: `/admin/programmes`
-- Admin announcements preview: `/admin/announcements`
-- Admin website content preview: `/admin/content`
+- Admin announcements manager: `/admin/announcements`
+- Admin website content editor: `/admin/content`
 - Admin sign-in: `/admin/login`
 
 ## Run locally
@@ -43,9 +43,9 @@ For older projects, `SUPABASE_SERVICE_ROLE_KEY` is supported as a fallback. Neve
 The application form writes to `applications`; the contact form writes to `contact_enquiries`. Both use server routes and require the database schema and server environment variables to be configured.
 
 ## Admin workspace
-The `/admin/login` route authenticates against Supabase Auth. Protected server APIs verify the Supabase user and check the `admin_users` allow-list before returning applicant or contact data. The applications and contact enquiry workspaces support status updates. Before use, configure the server-only Supabase secret environment variable, create an Auth user for the administrator, and add that user UUID to `public.admin_users`. Do not expose applicant data through public routes.
+The `/admin/login` route authenticates against Supabase Auth. Protected server APIs verify the Supabase user and check the `admin_users` allow-list before returning applicant or contact data. The applications and contact enquiry workspaces support status updates. The dashboard displays live counts. Administrators can create and publish announcements and edit selected public page introductions; published notices and saved text are displayed on the public website. Before use, configure the server-only Supabase secret environment variable, create an Auth user for the administrator, and add that user UUID to `public.admin_users`. Do not expose applicant data through public routes.
 
 ## Current limitations
 - The repository has not yet been deployed or verified with a production build.
-- Admin authentication and live content management are not connected yet.
+- A successful production build and deployment have not yet been verified.
 - Programme dates, fees, entry requirements, leadership names and official contact details have not been invented; add them only after confirmation.
