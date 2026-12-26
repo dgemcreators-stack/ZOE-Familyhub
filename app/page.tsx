@@ -13,6 +13,9 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const site = await getPublicSiteContent();
   const intro = getContentText(site.content, "homepage_intro", "A centre for learning, spiritual growth, family development and purposeful living.");
+  const institutionLinks: Record<string, string> = { zesolam: "/zesolam", fellowship: "/fellowship", ministry: "/ministry" };
+  const institutionFallbacks: Record<string, string> = { zesolam: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.", fellowship: "A community for connection, fellowship, encouragement, growth and shared experiences.", ministry: "A place for spiritual formation, ministry learning, leadership development and service." };
+  const publicInstitutions = site.institutions.length ? site.institutions.map((item, index) => ({ number: String(index + 1).padStart(2, "0"), title: item.name, short: item.description || institutionFallbacks[item.institution_key], href: institutionLinks[item.institution_key], action: item.status === "active" ? "Explore institution" : "Coming soon", status: item.status === "active" ? "NOW OPEN" : "COMING SOON", available: item.status === "active" })) : institutions;
   return <PageShell>
     <main>
       <section className="hero"><div className="container">
@@ -28,7 +31,7 @@ export default async function HomePage() {
       </div></section>
       <section className="section" id="institutions" style={{background:"#f0ede6"}}><div className="container">
         <div className="section-heading"><div className="eyebrow">Our institutions</div><h2>Three expressions. One shared purpose.</h2><p>Explore the institutions that make up ZOE FAMILY HUB. ZESOLAM is open; the other two expressions are coming soon.</p></div>
-        <div className="cards">{institutions.map(item => <article className="card" key={item.number}><div className="card-number">{item.number}</div><span style={{display:"inline-block",alignSelf:"flex-start",marginTop:12,padding:"7px 10px",fontSize:10,fontWeight:700,letterSpacing:".12em",background:item.available?"#e9f1e9":"#eee8dc",color:item.available?"#315c3a":"#8b6b38"}}>{item.status}</span><h3>{item.title}</h3><p>{item.short}</p><Link className="text-link" href={item.href}>{item.action} →</Link></article>)}</div>
+        <div className="cards">{publicInstitutions.map(item => <article className="card" key={item.number}><div className="card-number">{item.number}</div><span style={{display:"inline-block",alignSelf:"flex-start",marginTop:12,padding:"7px 10px",fontSize:10,fontWeight:700,letterSpacing:".12em",background:item.available?"#e9f1e9":"#eee8dc",color:item.available?"#315c3a":"#8b6b38"}}>{item.status}</span><h3>{item.title}</h3><p>{item.short}</p><Link className="text-link" href={item.href}>{item.action} →</Link></article>)}</div>
       </div></section>
       <section className="section dark-section"><div className="container">
         <div className="section-heading"><div className="eyebrow">Our shared commitment</div><h2>A place to learn, become and belong.</h2><p>Every expression of the Hub contributes to a wider journey of meaningful growth.</p></div>
