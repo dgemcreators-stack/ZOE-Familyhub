@@ -8,6 +8,8 @@ const RATIO: Record<CropMode, number | null> = { fit: null, square: 1, landscape
 
 export default function BrandingPage() {
   const [logoUrl, setLogoUrl] = useState("");
+  const [offsetX, setOffsetX] = useState(0);
+  const [offsetY, setOffsetY] = useState(0);
   const [source, setSource] = useState("");
   const [sourceName, setSourceName] = useState("logo");
   const [mode, setMode] = useState<CropMode>("fit");
@@ -27,7 +29,7 @@ export default function BrandingPage() {
         const data = await response.json();
         if (response.status === 401 || response.status === 403) { window.location.href = "/admin/login"; return; }
         if (!response.ok) throw new Error(data.error || "Could not load logo settings.");
-        setLogoUrl(data.logoUrl || "");
+        setLogoUrl(data.logoUrl || ""); setOffsetX(data.offsetX ?? 0); setOffsetY(data.offsetY ?? 0);
       } catch (err) { setError(err instanceof Error ? err.message : "Could not load logo settings."); }
       finally { setBusy(false); }
     })();
@@ -111,6 +113,17 @@ export default function BrandingPage() {
     finally { setUploading(false); setSaving(false); }
   }
 
+  async function savePosition() {
+    setSaving(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/admin/branding", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ offsetX, offsetY }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save logo position.");
+      setNotice("Logo position saved and applied to the website header and footer.");
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not save logo position."); }
+    finally { setSaving(false); }
+  }
+
   async function removeLogo() {
     setSaving(true); setError(""); setNotice("");
     try {
@@ -143,7 +156,7 @@ export default function BrandingPage() {
       {error && <div className="admin-notice" role="alert">{error}</div>}{notice && <div className="admin-notice" role="status">{notice}</div>}
       <section className="admin-section">
         <div className="admin-section-heading"><div><span className="admin-kicker">BRAND ASSET STUDIO</span><h2>Upload, crop & fit your logo</h2></div></div>
-        <div className="admin-management-card branding-manager">
+        <div className="admin-management-card branding-manager">\n          <section className="logo-position-panel">\n            <div><span className="admin-kicker">FINE POSITIONING</span><h3>Adjust the uploaded logo</h3><p className="branding-help">Use the arrows to nudge the logo up, down, left or right. Each tap moves it 2 pixels. Save when the placement looks right.</p></div>\n            <div className="logo-position-controls" aria-label="Move logo position">\n              <button type="button" aria-label="Move logo up" disabled={!logoUrl || busy || saving} onClick={()=>setOffsetY(v=>Math.max(-40,v-2))}>↑</button>\n              <div><button type="button" aria-label="Move logo left" disabled={!logoUrl || busy || saving} onClick={()=>setOffsetX(v=>Math.max(-40,v-2))}>←</button><span>{offsetX}px, {offsetY}px</span><button type="button" aria-label="Move logo right" disabled={!logoUrl || busy || saving} onClick={()=>setOffsetX(v=>Math.min(40,v+2))}>→</button></div>\n              <button type="button" aria-label="Move logo down" disabled={!logoUrl || busy || saving} onClick={()=>setOffsetY(v=>Math.min(40,v+2))}>↓</button>\n            </div>\n            <div className="logo-position-actions"><button type="button" className="logo-reset" disabled={!logoUrl || saving || (offsetX===0 && offsetY===0)} onClick={()=>{setOffsetX(0);setOffsetY(0);}}>Reset position</button><button type="button" className="admin-view-site" disabled={!logoUrl || saving || busy} onClick={()=>void savePosition()}>{saving?"Saving…":"Save logo position"}</button></div>\n          </section>
           <p className="branding-help">Upload a high-resolution PNG, JPG or WebP. Use the editor to preserve the complete image or crop it into a clean shape. The website uses contain-fit sizing so your final logo stays proportional and never gets stretched.</p>
           <label className="branding-upload-label">Choose logo image<input type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseFile}/><small>PNG, JPG or WebP · maximum 12 MB</small></label>
           {source && <>
@@ -166,13 +179,13 @@ export default function BrandingPage() {
               </div>
               <div className="logo-output-preview">
                 <span className="admin-kicker">02 / LIVE WEBSITE SIZE PREVIEW</span>
-                <div className="logo-preview-header"><span>HEADER</span><div style={{width:ratio===null?"150px":Math.min(150,48*(ratio||1))+"px"}}><img src={source} alt="Header size preview" style={{width:"100%",height:"100%",objectFit:mode==="fit"?"contain":"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div><b>ZOE FAMILY HUB</b></div>
-                <div className="logo-preview-footer"><span>FOOTER</span><div style={{width:ratio===null?"150px":Math.min(150,48*(ratio||1))+"px"}}><img src={source} alt="Footer size preview" style={{width:"100%",height:"100%",objectFit:mode==="fit"?"contain":"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div></div>
+                <div className="logo-preview-header"><span>HEADER</span><div style={{width:ratio===null?"150px":Math.min(150,48*(ratio||1))+"px"}}><img src={source} alt="Header size preview" style={{width:"100%",height:"100%",objectFit:mode==="fit"?"contain":"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"translate("+offsetX+"px,"+offsetY+"px) scale("+zoom+")"}}/></div><b>ZOE FAMILY HUB</b></div>
+                <div className="logo-preview-footer"><span>FOOTER</span><div style={{width:ratio===null?"150px":Math.min(150,48*(ratio||1))+"px"}}><img src={source} alt="Footer size preview" style={{width:"100%",height:"100%",objectFit:mode==="fit"?"contain":"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"translate("+offsetX+"px,"+offsetY+"px) scale("+zoom+")"}}/></div></div>
               </div>
               <button className="admin-view-site logo-save-button" disabled={saving||uploading} onClick={()=>void uploadAndSave()}>{uploading||saving?"Preparing and saving…":"Prepare logo & apply across website"}</button>
             </div>
           </>}
-          {!source && <div className="branding-preview" aria-label="Current website logo preview">{busy?<span>Loading current logo…</span>:logoUrl?<img src={logoUrl} alt="Current ZOE FAMILY HUB logo"/>:<span className="branding-fallback-mark">Z</span>}</div>}
+          {!source && <div className="branding-preview" aria-label="Current website logo preview">{busy?<span>Loading current logo…</span>:logoUrl?<img src={logoUrl} alt="Current ZOE FAMILY HUB logo" style={{transform:`translate(${offsetX}px, ${offsetY}px)`}}/>:<span className="branding-fallback-mark">Z</span>}</div>}
           {logoUrl && <button className="admin-view-site" disabled={saving} onClick={()=>void removeLogo()}>Restore standard Z mark</button>}
           <p className="branding-help">Professional tip: use a transparent PNG for the sharpest result on the dark navy header and footer. A horizontal logo generally works best for the website navigation.</p>
         </div>
