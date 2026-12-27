@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Sign-in failed.");
-      router.push("/admin/applications");
+      router.push("/admin");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in.");
