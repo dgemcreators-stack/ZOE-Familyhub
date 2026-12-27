@@ -1,6 +1,10 @@
+import { unstable_noStore as noStore } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 
 export async function getPublicBranding() {
+  // The shared logo is changed from the admin dashboard. Do not bake this
+  // value into statically generated HTML at build time; read it per request.
+  noStore();
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
