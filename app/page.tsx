@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageShell from "../components/PageShell";
-import { getPublicSiteContent, getContentText } from "../lib/public-content";
+import { getPublicSiteContent } from "../lib/public-content";
 
 const institutions = [
   { number: "01", title: "ZOE EXPERIENCE SCHOOL OF LOVE AND MARRIAGE", short: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.", href: "/zesolam", action: "Explore ZESOLAM", status: "NOW OPEN", available: true },
@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const site = await getPublicSiteContent();
-  const intro = getContentText(site.content, "homepage_intro", "A centre for learning, spiritual growth, family development and purposeful living.");
   const institutionLinks: Record<string, string> = { zesolam: "/zesolam", fellowship: "/fellowship", ministry: "/ministry" };
   const institutionFallbacks: Record<string, string> = {
     zesolam: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.",
@@ -37,9 +36,9 @@ export default async function HomePage() {
         <div className="container editorial-hero-grid">
           <div className="editorial-hero-copy">
             <div className="eyebrow">A centre for purposeful living</div>
-            <p className="hero-pretitle"></p>
+            
             <h1>WHERE LEARNING MEETS PURPOSE.<br/><em>ZESOLAM FAMILY HUB</em></h1>
-            <p className="editorial-lede">{intro} </p>
+            <p className="editorial-lede">A centre dedicated to developing people, strengthening families, building meaningful relationships and inspiring purposeful living.</p>
             <div className="hero-actions">
               <Link className="button-gold" href="/about">Discover our vision</Link>
               <Link className="button-text-light" href="#expressions">Explore the Hub <span aria-hidden="true">↗</span></Link>
