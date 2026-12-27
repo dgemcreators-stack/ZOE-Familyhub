@@ -802,3 +802,45 @@ p,li { text-wrap: pretty; }
 .branding-upload-label small{color:#aab7c8;font-size:11px;font-weight:400}
 .branding-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.brand-logo-frame{width:40px;height:40px}.footer-brand-column .brand-logo-frame{width:48px;height:48px}.branding-preview{min-height:150px;padding:18px}.branding-preview img{max-height:115px}.branding-actions>*{flex:1 1 100%}}
+
+
+/* Professional logo preparation studio and responsive brand lockup */
+.brand-with-uploaded-logo{min-width:0}
+.brand-logo-frame{width:clamp(112px,13vw,172px);height:54px;display:flex;align-items:center;justify-content:flex-start;flex:0 1 auto;overflow:hidden}
+.brand-logo-image{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;max-width:100%;max-height:100%}
+.footer-brand-column .brand-logo-frame{width:clamp(130px,16vw,190px);height:62px}
+.logo-editor{display:grid;gap:18px;padding-top:20px;border-top:1px solid #26374d}
+.logo-editor-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo-editor-heading h3{font:600 20px Inter,Arial,sans-serif;color:#f5f7fa;margin:6px 0}
+.logo-reset{border:1px solid #54718f;background:transparent;color:#aab7c8;padding:9px 12px;font-size:11px;cursor:pointer}
+.logo-crop-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.logo-crop-tabs button{background:#071426;border:1px solid #26374d;color:#aab7c8;padding:10px 13px;font-size:11px;cursor:pointer}
+.logo-crop-tabs button.selected{border-color:#1769e8;background:#12315a;color:#fff}
+.logo-crop-stage{width:100%;max-height:380px;min-height:130px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#0a1729;background-image:linear-gradient(45deg,#14243a 25%,transparent 25%),linear-gradient(-45deg,#14243a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#14243a 75%),linear-gradient(-45deg,transparent 75%,#14243a 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.logo-crop-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.logo-safe-guide{position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.55);pointer-events:none}
+.logo-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.logo-controls label{display:grid;gap:8px;color:#f5f7fa;font-size:12px}
+.logo-controls output{color:#7eafff;font-variant-numeric:tabular-nums}
+.logo-controls input[type=range]{width:100%;accent-color:#1769e8}
+.logo-controls input:disabled{opacity:.4}
+.logo-output-preview{display:grid;gap:10px;padding:18px;background:#071426;border:1px solid #26374d}
+.logo-preview-header,.logo-preview-footer{min-height:86px;display:flex;align-items:center;gap:14px;padding:14px 18px;background:#101f33;color:#aab7c8}
+.logo-preview-header>span,.logo-preview-footer>span{font-size:9px;letter-spacing:.12em}
+.logo-preview-header>div,.logo-preview-footer>div{width:150px;height:48px;display:flex;align-items:center;overflow:hidden}
+.logo-preview-header img,.logo-preview-footer img{width:100%;height:100%;object-fit:contain;object-position:center}
+.logo-preview-header b{font-size:11px;letter-spacing:.12em;color:#f5f7fa}
+.logo-preview-footer{background:#050e1b}
+.logo-save-button{justify-self:start;background:#1769e8;color:white;border-color:#1769e8;cursor:pointer}
+.logo-save-button:disabled{opacity:.55;cursor:wait}
+.branding-upload-label input{cursor:pointer}
+@media(max-width:760px){
+ .brand-logo-frame{width:118px;height:43px}
+ .footer-brand-column .brand-logo-frame{width:140px;height:48px}
+ .logo-controls{grid-template-columns:1fr}
+ .logo-editor-heading{align-items:flex-start;flex-direction:column}
+ .logo-crop-tabs button{flex:1 1 calc(50% - 8px)}
+ .logo-preview-header,.logo-preview-footer{padding:10px;gap:8px}
+ .logo-preview-header>div,.logo-preview-footer>div{width:108px;height:42px}
+ .logo-preview-header b{font-size:9px}
+}
