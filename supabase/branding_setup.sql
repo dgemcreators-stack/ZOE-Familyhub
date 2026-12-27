@@ -27,3 +27,8 @@ on conflict (id) do nothing;
 alter table public.brand_settings
   add column if not exists logo_offset_x integer not null default 0,
   add column if not exists logo_offset_y integer not null default 0;
+
+
+-- Adjustable shared logo scale (50% to 250%) from the admin branding studio.
+alter table public.brand_settings
+  add column if not exists logo_scale numeric(4,2) not null default 1.00;
