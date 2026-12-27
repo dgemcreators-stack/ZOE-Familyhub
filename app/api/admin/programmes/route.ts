@@ -27,7 +27,7 @@ export async function PATCH(request: Request) {
     const { data: existing, error: lookupError } = await auth.supabase.from("institutions")
       .select("institution_key").eq("id", id).maybeSingle();
     if (lookupError || !existing) return NextResponse.json({ error: "Institution record not found." }, { status: 404 });
-    const status = existing.institution_key === "zesolam" ? "active" : "coming_soon";
+    const status = body.status === "active" ? "active" : "coming_soon";
     const { error } = await auth.supabase.from("institutions")
       .update({ name, description, status, updated_at: new Date().toISOString() })
       .eq("id", id);
