@@ -859,3 +859,16 @@ p,li { text-wrap: pretty; }
 .branding-preview{overflow:visible}
 .branding-preview img{object-fit:contain;max-width:100%}
 @media(max-width:600px){.logo-position-panel{grid-template-columns:1fr}.logo-position-controls{justify-self:center}.logo-position-actions{grid-column:1}}
+
+
+/* Fine logo sizing controls: independent of image upload and crop settings */
+.logo-size-control{display:grid;gap:10px;padding:14px 16px;border:1px solid #26374d;background:#101f33;min-width:min(100%,280px)}
+.logo-size-control label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f5f7fa;font-size:13px}
+.logo-size-control label strong{color:#7eafff;font-variant-numeric:tabular-nums}
+.logo-size-control input[type=range]{width:100%;accent-color:#1769e8;cursor:pointer}
+.logo-size-presets{display:flex;flex-wrap:wrap;gap:6px}
+.logo-size-presets button{padding:7px 9px;border:1px solid #54718f;background:#071426;color:#aab7c8;font-size:10px;cursor:pointer}
+.logo-size-presets button:disabled{opacity:.4;cursor:not-allowed}
+.brand-logo-image{transform-origin:left center}
+.brand-logo-frame{overflow:visible}
+@media(max-width:600px){.logo-size-control{width:100%}.logo-size-presets button{flex:1 1 calc(25% - 6px)}}
