@@ -21,3 +21,9 @@ create policy "Admins can manage shared brand settings"
 insert into public.brand_settings (id, logo_url)
 values (1, '')
 on conflict (id) do nothing;
+
+
+-- Directional logo positioning controls used by the admin dashboard.
+alter table public.brand_settings
+  add column if not exists logo_offset_x integer not null default 0,
+  add column if not exists logo_offset_y integer not null default 0;
