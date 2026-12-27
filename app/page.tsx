@@ -14,30 +14,94 @@ export default async function HomePage() {
   const site = await getPublicSiteContent();
   const intro = getContentText(site.content, "homepage_intro", "A centre for learning, spiritual growth, family development and purposeful living.");
   const institutionLinks: Record<string, string> = { zesolam: "/zesolam", fellowship: "/fellowship", ministry: "/ministry" };
-  const institutionFallbacks: Record<string, string> = { zesolam: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.", fellowship: "A community for connection, fellowship, encouragement, growth and shared experiences.", ministry: "A place for spiritual formation, ministry learning, leadership development and service." };
-  const publicInstitutions = site.institutions.length ? site.institutions.map((item, index) => ({ number: String(index + 1).padStart(2, "0"), title: item.name, short: item.description || institutionFallbacks[item.institution_key], href: institutionLinks[item.institution_key], action: item.status === "active" ? "Explore institution" : "Coming soon", status: item.status === "active" ? "NOW OPEN" : "COMING SOON", available: item.status === "active" })) : institutions;
+  const institutionFallbacks: Record<string, string> = {
+    zesolam: "Learning and guidance for healthy relationships, marriage, family life and purposeful homes.",
+    fellowship: "A community for connection, fellowship, encouragement, growth and shared experiences.",
+    ministry: "A place for spiritual formation, ministry learning, leadership development and service."
+  };
+  const publicInstitutions = site.institutions.length
+    ? site.institutions.map((item, index) => ({
+        number: String(index + 1).padStart(2, "0"),
+        title: item.name,
+        short: item.description || institutionFallbacks[item.institution_key],
+        href: institutionLinks[item.institution_key],
+        action: item.status === "active" ? "Explore institution" : "Coming soon",
+        status: item.status === "active" ? "NOW OPEN" : "COMING SOON",
+        available: item.status === "active"
+      }))
+    : institutions;
+
   return <PageShell>
     <main>
-      <section className="hero"><div className="container">
-        <div className="eyebrow">One vision · Three expressions</div>
-        <h1>WELCOME TO <em>ZOE</em><br/>FAMILY HUB</h1>
-        <p>{intro} Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
-        <div className="hero-actions"><Link className="button-gold" href="/about">Discover our vision</Link><Link className="button-outline" href="#institutions">Explore our institutions</Link></div>
-      </div></section>
-      {site.announcements.length > 0 && <section className="section" style={{paddingTop:28,paddingBottom:28}}><div className="container"><div className="eyebrow">LATEST ANNOUNCEMENTS</div><div className="cards">{site.announcements.map(item => <article className="card" key={item.id}><h3>{item.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{item.body}</p></article>)}</div></div></section>}
-      <section className="section"><div className="container intro-grid">
-        <div className="section-heading"><div className="eyebrow">About the hub</div><h2>Growing people. Strengthening families. Equipping purpose.</h2><p>ZOE FAMILY HUB brings together learning, spiritual development and community in one connected vision. Through its three expressions, the Hub is designed to support growth at every stage of life and service.</p><Link className="text-link" href="/about">Learn about our vision →</Link></div>
-        <div className="intro-panel"><strong>One vision.<br/>Three expressions.</strong><p>Education, formation and fellowship working together to nurture purposeful living and stronger communities.</p></div>
-      </div></section>
-      <section className="section" id="institutions" style={{background:"#f0ede6"}}><div className="container">
-        <div className="section-heading"><div className="eyebrow">Our institutions</div><h2>Three expressions. One shared purpose.</h2><p>Explore the institutions that make up ZOE FAMILY HUB. ZESOLAM is open; the other two expressions are coming soon.</p></div>
-        <div className="cards">{publicInstitutions.map(item => <article className="card" key={item.number}><div className="card-number">{item.number}</div><span style={{display:"inline-block",alignSelf:"flex-start",marginTop:12,padding:"7px 10px",fontSize:10,fontWeight:700,letterSpacing:".12em",background:item.available?"#e9f1e9":"#eee8dc",color:item.available?"#315c3a":"#8b6b38"}}>{item.status}</span><h3>{item.title}</h3><p>{item.short}</p><Link className="text-link" href={item.href}>{item.action} →</Link></article>)}</div>
-      </div></section>
-      <section className="section dark-section"><div className="container">
-        <div className="section-heading"><div className="eyebrow">Our shared commitment</div><h2>A place to learn, become and belong.</h2><p>Every expression of the Hub contributes to a wider journey of meaningful growth.</p></div>
-        <div className="values"><div className="value"><h3>Learning</h3><p>Build understanding through intentional teaching, guided discovery and practical development.</p></div><div className="value"><h3>Growth</h3><p>Encourage spiritual, personal and relational maturity through a supportive environment.</p></div><div className="value"><h3>Purpose</h3><p>Equip people to contribute positively to their families, communities and areas of service.</p></div></div>
-      </div></section>
-      <section className="section"><div className="container" style={{textAlign:"center"}}><div className="eyebrow">Take the next step</div><div className="section-heading" style={{margin:"12px auto 28px"}}><h2>Find your place in the ZOE FAMILY HUB journey.</h2><p>Explore ZESOLAM or contact the team for verified programme and participation information.</p></div><Link className="button-gold" href="/contact">Contact the Hub</Link></div></section>
+      <section className="editorial-hero">
+        <div className="container editorial-hero-grid">
+          <div className="editorial-hero-copy">
+            <div className="eyebrow">One vision · Three expressions</div>
+            <p className="hero-pretitle">A home for intentional living</p>
+            <h1>WELCOME TO <em>ZOE</em> FAMILY HUB</h1>
+            <p className="editorial-lede">{intro} Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
+            <div className="hero-actions">
+              <Link className="button-gold" href="/about">Discover our vision</Link>
+              <Link className="button-text-light" href="#expressions">Explore the Hub <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="hero-signature">LEARNING <span>·</span> GROWTH <span>·</span> PURPOSE</div>
+          </div>
+          <div className="editorial-hero-image">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85" alt="Family spending meaningful time together outdoors" />
+            <div className="image-caption"><span>01 / 03</span><span>People. Relationships. Purpose.</span></div>
+          </div>
+        </div>
+      </section>
+
+      {site.announcements.length > 0 && <section className="announcement-strip"><div className="container"><span className="eyebrow">From the Hub</span><div className="announcement-items">{site.announcements.map(item => <article key={item.id}><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></div></section>}
+
+      <section className="section expressions-section" id="expressions">
+        <div className="container">
+          <div className="section-intro-row">
+            <div><div className="eyebrow">The foundation</div><h2>One vision.<br/><em>Three expressions.</em></h2></div>
+            <p>ZOE FAMILY HUB brings learning, personal development and community together in a shared commitment to purposeful living.</p>
+          </div>
+          <div className="expression-grid">
+            <article><span className="expression-number">01</span><div className="eyebrow">Learning</div><h3>Gain knowledge for a better tomorrow.</h3><p>Build understanding through intentional teaching, guided discovery and practical development.</p></article>
+            <article><span className="expression-number">02</span><div className="eyebrow">Growth</div><h3>Develop mind, character and purpose.</h3><p>Make room for spiritual, personal and relational maturity throughout life.</p></article>
+            <article><span className="expression-number">03</span><div className="eyebrow">Family</div><h3>Build strong and lasting relationships.</h3><p>Strengthen the connections and values that help people and communities flourish.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-editorial">
+        <div className="about-editorial-image"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="People gathered together in a supportive community" /></div>
+        <div className="about-editorial-copy">
+          <div className="eyebrow">About ZOE FAMILY HUB</div>
+          <h2>A place for learning, growth and purpose.</h2>
+          <p>ZOE FAMILY HUB is a connected home for education, spiritual development and family life. Through its three expressions, the Hub seeks to equip people with knowledge, strengthen character and encourage meaningful contribution.</p>
+          <Link className="text-link" href="/about">Discover our vision <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
+
+      <section className="section institutions-section" id="institutions">
+        <div className="container">
+          <div className="section-intro-row">
+            <div><div className="eyebrow">Our institutions</div><h2>Three paths.<br/><em>One shared purpose.</em></h2></div>
+            <p>Explore the distinct expressions of ZOE FAMILY HUB. ZESOLAM is open; Fellowship and the School of Ministry are being prepared.</p>
+          </div>
+          <div className="institution-list">{publicInstitutions.map(item => <article className="institution-row" key={item.number}>
+            <span className="institution-index">{item.number}</span>
+            <div className="institution-copy"><span className="institution-status">{item.status}</span><h3>{item.title}</h3><p>{item.short}</p></div>
+            <Link className="institution-link" href={item.href} aria-label={item.action + ": " + item.title}>↗</Link>
+          </article>)}</div>
+        </div>
+      </section>
+
+      <section className="vision-band">
+        <div className="container vision-band-inner">
+          <div className="eyebrow">Our commitment</div>
+          <h2>To learn with intention.<br/>To grow with character.<br/><em>To live with purpose.</em></h2>
+          <Link className="button-outline" href="/about">Our vision & mission</Link>
+        </div>
+      </section>
+
+      <section className="section closing-section"><div className="container closing-inner"><div className="eyebrow">Your next step</div><h2>There is a place for you in the journey.</h2><p>Explore the active institution or contact the Hub for verified programme and participation information.</p><div className="hero-actions"><Link className="button-gold" href="/zesolam">Explore ZESOLAM</Link><Link className="button-text-dark" href="/contact">Speak with our team ↗</Link></div></div></section>
     </main>
   </PageShell>;
 }
