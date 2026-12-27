@@ -52,7 +52,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {site.announcements.length > 0 && <section className="announcement-strip"><div className="container"><span className="eyebrow">From the Hub</span><div className="announcement-items">{site.announcements.map(item => <article key={item.id}><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></div></section>}
+      {(site.announcements.length > 0 || site.posts.some(post=>post.placement==="homepage")) && <section className="announcement-strip"><div className="container"><span className="eyebrow">From the Hub</span><div className="announcement-items">{site.announcements.map(item => <article key={item.id}><h3>{item.title}</h3><p>{item.body}</p></article>)}{site.posts.filter(post=>post.placement==="homepage").map(post=><article key={post.id}>{post.image_url&&<img src={post.image_url} alt="" style={{width:"100%",maxHeight:320,objectFit:"cover"}}/>}{post.title&&<h3>{post.title}</h3>}{post.body&&<p style={{whiteSpace:"pre-wrap"}}>{post.body}</p>}</article>)}</div></div></section>}
 
       <section className="section expressions-section" id="expressions">
         <div className="container">
@@ -69,7 +69,7 @@ export default async function HomePage() {
       </section>
 
       <section className="about-editorial">
-        <div className="about-editorial-image"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="People gathered together in a supportive community" /></div>
+        <div className="about-editorial-image"><div className="cms-image-placeholder" aria-label="Upload an About image from administration" /></div>
         <div className="about-editorial-copy">
           <div className="eyebrow">About ZOE FAMILY HUB</div>
           <h2>A place for learning, growth and purpose.</h2>
@@ -87,7 +87,7 @@ export default async function HomePage() {
           <div className="institution-list">{publicInstitutions.map(item => <article className="institution-row" key={item.number}>
             <span className="institution-index">{item.number}</span>
             <div className="institution-copy"><span className="institution-status">{item.status}</span><h3>{item.title}</h3><p>{item.short}</p></div>
-            <Link className="institution-link" href={item.href} aria-label={item.action + ": " + item.title}>↗</Link>
+            {item.available ? <Link className="institution-link" href={item.href} aria-label={item.action + ": " + item.title}>↗</Link> : <span className="institution-link" aria-label="Coming soon">—</span>}
           </article>)}</div>
         </div>
       </section>
