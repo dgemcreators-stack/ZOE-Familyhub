@@ -36,10 +36,10 @@ export default async function HomePage() {
       <section className="editorial-hero">
         <div className="container editorial-hero-grid">
           <div className="editorial-hero-copy">
-            <div className="eyebrow">One vision · Three expressions</div>
-            <p className="hero-pretitle">A home for intentional living</p>
-            <h1>WELCOME TO <em>ZOE</em> FAMILY HUB</h1>
-            <p className="editorial-lede">{intro} Discover a place where people are equipped to grow in knowledge, character, relationships and service.</p>
+            <div className="eyebrow">A centre for purposeful living</div>
+            <p className="hero-pretitle"></p>
+            <h1>WHERE LEARNING MEETS PURPOSE.<br/><em>ZESOLAM FAMILY HUB</em></h1>
+            <p className="editorial-lede">{intro} </p>
             <div className="hero-actions">
               <Link className="button-gold" href="/about">Discover our vision</Link>
               <Link className="button-text-light" href="#expressions">Explore the Hub <span aria-hidden="true">↗</span></Link>
@@ -48,7 +48,7 @@ export default async function HomePage() {
           </div>
           <div className="editorial-hero-image">
             <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85" alt="Family spending meaningful time together outdoors" />
-            <div className="image-caption"><span>01 / 03</span><span>People. Relationships. Purpose.</span></div>
+            <div className="image-caption"><span>01 / 03</span><span>Learning · Growth · Purpose</span></div>
           </div>
         </div>
       </section>
