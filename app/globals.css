@@ -576,3 +576,56 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
  .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:390px){.container{width:calc(100% - 30px)}.brand-name{font-size:10px}.brand-name span{font-size:6px}}
+
+
+/* ZESOLAM programme and registration pages */
+.zesolam-hero{background:#071426;border-bottom:1px solid #26374d}
+.zesolam-hero h1{max-width:900px;font:750 clamp(38px,5.4vw,66px)/1.08 Inter,Arial,sans-serif;letter-spacing:-.045em;color:#f5f7fa}
+.zesolam-lede{font-size:17px;max-width:700px}
+.zesolam-content h2{font:700 clamp(27px,3vw,36px)/1.2 Inter,Arial,sans-serif;color:#f5f7fa;margin:42px 0 14px}
+.zesolam-content>.eyebrow{margin-bottom:12px}
+.zesolam-content p{color:#aab7c8}
+.zesolam-content strong{color:#f5f7fa}
+.zesolam-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #26374d;border-left:1px solid #26374d;margin:26px 0 38px}
+.zesolam-facts>div{padding:20px;border-right:1px solid #26374d;border-bottom:1px solid #26374d;display:grid;gap:8px}
+.zesolam-facts span,.zesolam-contact span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7eafff;font-weight:700}
+.zesolam-facts strong{font:600 17px/1.45 Inter,Arial,sans-serif;color:#f5f7fa}
+.zesolam-course-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #26374d;border-left:1px solid #26374d;margin:22px 0 30px}
+.zesolam-course-list>div{display:flex;align-items:center;gap:14px;padding:18px;border-right:1px solid #26374d;border-bottom:1px solid #26374d}
+.zesolam-course-list span{font-size:11px;color:#7eafff}
+.zesolam-course-list strong{font-size:15px}
+.zesolam-contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:25px;border:1px solid #26374d;background:#101f33;margin:22px 0}
+.zesolam-contact>div{display:grid;align-content:start;gap:8px}
+.zesolam-contact strong{font-size:17px;color:#f5f7fa}
+.zesolam-contact a{color:#7eafff}
+.zesolam-contact p{margin:0}
+.zesolam-note{padding:15px 18px;border-left:3px solid #1769e8;background:#101f33;font-size:13px}
+.apply-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.apply-programme{background:#101f33;border:1px solid #26374d;padding:28px;position:sticky;top:110px}
+.apply-programme h2{font:700 28px Inter,Arial,sans-serif;color:#f5f7fa;margin:14px 0 24px}
+.apply-programme dl{margin:0}
+.apply-programme dl>div{padding:13px 0;border-top:1px solid #26374d}
+.apply-programme dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7eafff;margin-bottom:6px}
+.apply-programme dd{margin:0;color:#f5f7fa;font-size:14px;line-height:1.55}
+.apply-phone{font-size:12px;line-height:1.8;color:#aab7c8;margin:20px 0 0}
+.apply-phone a{color:#7eafff;white-space:nowrap}
+.apply-form{max-width:none;background:#101f33;border-color:#26374d;color:#f5f7fa;padding:clamp(22px,4vw,38px)}
+.apply-form h2,.apply-form h2[style]{font:700 clamp(27px,3vw,35px)/1.2 Inter,Arial,sans-serif!important;color:#f5f7fa!important;margin:12px 0}
+.apply-form>p{color:#aab7c8!important;line-height:1.75}
+.apply-form label{color:#f5f7fa}
+.apply-form input,.apply-form textarea{background:#071426;border:1px solid #26374d;color:#f5f7fa;border-radius:2px;padding:14px}
+.apply-form input::placeholder,.apply-form textarea::placeholder{color:#8293a9}
+.apply-form input:focus,.apply-form textarea:focus{outline:2px solid rgba(23,105,232,.55);border-color:#1769e8}
+.apply-form .apply-privacy{font-size:12px;color:#aab7c8!important;line-height:1.7;margin-top:18px}
+.apply-form .apply-error{color:#ff9d9d!important}
+.apply-form button{margin-top:12px;cursor:pointer}
+.apply-form button:disabled{opacity:.6;cursor:wait}
+.application-reference{font-size:22px;font-weight:700;color:#7eafff!important}
+@media(max-width:760px){
+ .apply-layout{grid-template-columns:1fr}
+ .apply-programme{position:static}
+ .zesolam-facts{grid-template-columns:1fr}
+ .zesolam-course-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zesolam-contact{grid-template-columns:1fr}
+}
+@media(max-width:390px){.zesolam-course-list{grid-template-columns:1fr}.apply-programme{padding:21px}}
