@@ -8,7 +8,7 @@ const sections = [
   { title: "Applications", detail: "Review applicant details, update application status and follow up securely.", status: "Live workspace", href: "/admin/applications" },
   { title: "Contact enquiries", detail: "Read website messages and update their follow-up status.", status: "Live inbox", href: "/admin/enquiries" },
   { title: "Programmes", detail: "View the three institutions and their current launch status.", status: "Institution overview", href: "/admin/programmes" },
-  { title: "Announcements", detail: "Create drafts and publish notices to the public website.", status: "Live publishing", href: "/admin/announcements" },
+  { title: "Publishing studio", detail: "Publish text, images or combined updates to the homepage or any institution.", status: "Content studio", href: "/admin/publishing" },\n  { title: "Lecturers", detail: "Add lecturer profiles, biographies and photographs to institution pages.", status: "People directory", href: "/admin/lecturers" },\n  { title: "Announcements", detail: "Create drafts and publish notices to the public website.", status: "Live publishing", href: "/admin/announcements" },
   { title: "Website content", detail: "Edit homepage, About and ZESOLAM introduction text.", status: "Live editor", href: "/admin/content" }
 ];
 
@@ -45,7 +45,7 @@ export default function AdminPage() {
       <a className="admin-nav-item active" href="#overview">Overview</a>
       <Link className="admin-nav-item" href="/admin/applications">Applications</Link>
       <Link className="admin-nav-item" href="/admin/enquiries">Contact enquiries</Link>
-      <Link className="admin-nav-item" href="/admin/programmes">Programmes</Link>
+      <Link className="admin-nav-item" href="/admin/programmes">Institutions</Link>\n      <Link className="admin-nav-item" href="/admin/publishing">Publishing</Link>\n      <Link className="admin-nav-item" href="/admin/lecturers">Lecturers</Link>
       <Link className="admin-nav-item" href="/admin/announcements">Announcements</Link>
       <Link className="admin-nav-item" href="/admin/content">Website content</Link>
       <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Secure administrator session<br/><small>Authorised access</small></div>
@@ -65,7 +65,7 @@ export default function AdminPage() {
         <div className="admin-management-grid">{sections.map(item => <article className="admin-management-card" key={item.title}><div className="admin-card-top"><span className="admin-card-icon">{item.title.slice(0,1)}</span><span className="admin-pill">{item.status}</span></div><h3>{item.title}</h3><p>{item.detail}</p><Link href={item.href}>Open workspace ↗</Link></article>)}</div>
       </section>
       <section id="quick-links" className="admin-section admin-institutions">
-        <div className="admin-section-heading"><div><span className="admin-kicker">INSTITUTIONAL STRUCTURE</span><h2>Institution status</h2></div></div>
+        <div className="admin-section-heading"><div><span className="admin-kicker">INSTITUTIONAL STRUCTURE</span><h2>Institution status</h2></div><Link className="admin-view-site" href="/admin/programmes">Manage availability</Link></div>
         <div className="admin-institution-row"><div><b>01</b><span>ZOE EXPERIENCE SCHOOL OF LOVE AND MARRIAGE</span></div><em className="status-open">Active institution</em></div>
         <div className="admin-institution-row"><div><b>02</b><span>ZOE EXPERIENCE FELLOWSHIP</span></div><em>Coming soon</em></div>
         <div className="admin-institution-row"><div><b>03</b><span>ZOE EXPERIENCE SCHOOL OF MINISTRY</span></div><em>Coming soon</em></div>
