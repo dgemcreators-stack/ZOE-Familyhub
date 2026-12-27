@@ -33,7 +33,8 @@ export default async function ZesolamPage() {
       <p>The advertised course outline covers these learning areas:</p>
       <div className="zesolam-course-list">{courseAreas.map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong></div>)}</div>
       <h2>Lecturers</h2>
-      <p>Lead lectures are advertised as being delivered by <strong>Pastor and Mrs. Emmanuel Onuh</strong>.</p>
+      <div className="lecturer-public-grid">{site.lecturers.filter(person=>person.institution_key==="zesolam").map(person=><article key={person.id}>{person.image_url&&<img src={person.image_url} alt={person.full_name}/>}<h3>{person.full_name}</h3>{person.role_title&&<strong>{person.role_title}</strong>}{person.bio&&<p>{person.bio}</p>}</article>)}</div>
+      <p>Lecturer profiles and teaching updates will appear here when published by the administration.</p>
       <h2>Venue and enquiries</h2>
       <div className="zesolam-contact">
         <div><span>Class venue</span><strong>Trinity Salvation Church</strong><p>77 Weather Head, Sabon Gari, Kano State</p></div>
@@ -42,5 +43,6 @@ export default async function ZesolamPage() {
       <p className="zesolam-note">Please contact the School directly to confirm current availability, registration requirements, fees and any updates to the advertised schedule before making arrangements.</p>
       <div className="hero-actions"><Link className="button-gold" href="/apply">Complete Registration Enquiry</Link><a className="button-outline" href="https://wa.me/2348074876161" target="_blank" rel="noreferrer">WhatsApp the School</a></div>
     </div></section>
+    {site.posts.some(post=>post.placement==="institution"&&post.institution_key==="zesolam")&&<section className="section"><div className="container"><div className="eyebrow">From the School</div><h2>News, learning and updates</h2><div className="institution-post-grid">{site.posts.filter(post=>post.placement==="institution"&&post.institution_key==="zesolam").map(post=><article key={post.id}>{post.image_url&&<img src={post.image_url} alt=""/ >}{post.title&&<h3>{post.title}</h3>}{post.body&&<p style={{whiteSpace:"pre-wrap"}}>{post.body}</p>}</article>)}</div></div></section>}
   </main></PageShell>;
 }
