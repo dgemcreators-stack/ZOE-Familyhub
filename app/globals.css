@@ -872,3 +872,48 @@ p,li { text-wrap: pretty; }
 .brand-logo-image{transform-origin:left center}
 .brand-logo-frame{overflow:visible}
 @media(max-width:600px){.logo-size-control{width:100%}.logo-size-presets button{flex:1 1 calc(25% - 6px)}}
+
+
+/* Final shared-brand sizing refinement: clearer logo presence with safe responsive proportions */
+.site-header .brand-with-uploaded-logo{
+  display:flex;
+  align-items:center;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:min(100%,220px);
+}
+.site-header .brand-logo-frame{
+  width:clamp(148px,15vw,190px);
+  height:64px;
+  flex:0 1 auto;
+  min-width:0;
+  overflow:visible;
+}
+.site-header .brand-logo-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:left center;
+  max-width:100%;
+  max-height:100%;
+}
+.site-footer .brand-with-uploaded-logo .brand-logo-frame,
+.footer-brand-column .brand-logo-frame{
+  width:clamp(160px,18vw,210px);
+  height:70px;
+  overflow:visible;
+}
+.site-footer .brand-logo-image{
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:760px){
+  .site-header .brand-with-uploaded-logo{max-width:156px}
+  .site-header .brand-logo-frame{width:146px;height:50px}
+  .site-footer .brand-with-uploaded-logo .brand-logo-frame,
+  .footer-brand-column .brand-logo-frame{width:172px;height:56px}
+}
+@media(max-width:390px){
+  .site-header .brand-with-uploaded-logo{max-width:136px}
+  .site-header .brand-logo-frame{width:128px;height:46px}
+}
