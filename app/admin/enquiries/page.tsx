@@ -43,7 +43,7 @@ export default function EnquiriesPage() {
       <Link className="admin-nav-item" href="/admin">Overview</Link>
       <Link className="admin-nav-item" href="/admin/applications">Applications</Link>
       <Link className="admin-nav-item active" href="/admin/enquiries">Contact enquiries</Link>
-      <Link className="admin-nav-item" href="/admin/programmes">Programmes</Link>
+      <Link className="admin-nav-item" href="/admin/programmes">Institutions</Link><Link className="admin-nav-item" href="/admin/publishing">Publishing</Link><Link className="admin-nav-item" href="/admin/lecturers">Lecturers</Link>
       <Link className="admin-nav-item" href="/admin/announcements">Announcements</Link>
       <Link className="admin-nav-item" href="/admin/content">Website content</Link>
       <div className="admin-sidebar-bottom">Secure administrator session</div>
