@@ -1,14 +1,12 @@
 import Link from "next/link";
+import SiteLogo from "./SiteLogo";
 
 export default function SiteFooter() {
   return <footer className="site-footer">
     <div className="container">
       <div className="footer-grid">
         <div className="footer-brand-column">
-          <Link href="/" className="brand" aria-label="ZOE FAMILY HUB home">
-            <span className="brand-mark">Z</span>
-            <span className="brand-name">ZOE FAMILY HUB<span>LEARNING · GROWTH · PURPOSE</span></span>
-          </Link>
+          <SiteLogo subtitle="LEARNING · GROWTH · PURPOSE" />
           <p>A centre for learning, spiritual growth, family development and purposeful living.</p>
         </div>
         <div><h4>The Hub</h4><ul><li><Link href="/about">About ZOE FAMILY HUB</Link></li><li><Link href="/admissions">Admissions</Link></li><li><Link href="/contact">Contact</Link></li></ul></div>
