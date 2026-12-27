@@ -4,16 +4,12 @@ import { getPublicBranding } from "../lib/brand-settings";
 export default async function SiteLogo({ subtitle = "FAMILY HUB" }: { subtitle?: string }) {
   const { logoUrl } = await getPublicBranding();
   return (
-    <Link href="/" className="brand" aria-label="ZOE FAMILY HUB home">
+    <Link href="/" className={logoUrl ? "brand brand-with-uploaded-logo" : "brand"} aria-label="ZOE FAMILY HUB home">
       {logoUrl ? (
         <span className="brand-logo-frame"><img className="brand-logo-image" src={logoUrl} alt="ZOE FAMILY HUB logo" /></span>
       ) : (
-        <span className="brand-mark" aria-hidden="true">Z</span>
+        <><span className="brand-mark" aria-hidden="true">Z</span><span className="brand-name">ZOE<span>{subtitle}</span></span></>
       )}
-      <span className="brand-name">
-        ZOE
-        <span>{subtitle}</span>
-      </span>
     </Link>
   );
 }
