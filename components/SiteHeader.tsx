@@ -13,10 +13,10 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container nav">
-        <Link href="/" className="brand" aria-label="ZESOLAM FAMILY HUB home">
+        <Link href="/" className="brand" aria-label="ZOE FAMILY HUB home">
           <span className="brand-mark">Z</span>
           <span className="brand-name">
-            ZESOLAM
+            ZOE
             <span>FAMILY HUB</span>
           </span>
         </Link>
@@ -27,7 +27,7 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <Link className="nav-cta" href="/apply">Apply to ZESOLAM</Link>
+        <Link className="nav-cta" href="/apply">Explore the Hub</Link>
 
         <details className="mobile-nav">
           <summary aria-label="Open navigation menu">
