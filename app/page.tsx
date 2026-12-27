@@ -45,10 +45,7 @@ export default async function HomePage() {
             </div>
             <div className="hero-signature">LEARNING <span>·</span> GROWTH <span>·</span> PURPOSE</div>
           </div>
-          <div className="editorial-hero-image">
-            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85" alt="Family spending meaningful time together outdoors" />
-            <div className="image-caption"><span>01 / 03</span><span>Learning · Growth · Purpose</span></div>
-          </div>
+          <div className="editorial-hero-image">{site.posts.find(post=>post.placement==="homepage"&&post.image_url)?.image_url ? <img src={site.posts.find(post=>post.placement==="homepage"&&post.image_url)!.image_url} alt="ZOE FAMILY HUB featured update" /> : <div className="cms-image-placeholder" aria-label="Featured image will appear here when uploaded" />}</div>
         </div>
       </section>
 
