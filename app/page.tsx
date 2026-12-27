@@ -37,7 +37,7 @@ export default async function HomePage() {
           <div className="editorial-hero-copy">
             <div className="eyebrow">A centre for purposeful living</div>
             
-            <h1>WHERE LEARNING MEETS PURPOSE.<br/><em>ZESOLAM FAMILY HUB</em></h1>
+            <h1>WHERE LEARNING MEETS PURPOSE.<br/><em>ZOE FAMILY HUB</em></h1>
             <p className="editorial-lede">A centre dedicated to developing people, strengthening families, building meaningful relationships and inspiring purposeful living.</p>
             <div className="hero-actions">
               <Link className="button-gold" href="/about">Discover our vision</Link>
