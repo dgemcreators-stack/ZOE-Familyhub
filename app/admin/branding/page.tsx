@@ -166,8 +166,8 @@ export default function BrandingPage() {
               </div>
               <div className="logo-output-preview">
                 <span className="admin-kicker">02 / LIVE WEBSITE SIZE PREVIEW</span>
-                <div className="logo-preview-header"><span>HEADER</span><div>{/* preview uses same contain sizing as site */}<img src={source} alt="Header size preview" style={{width:"auto",height:"100%",maxWidth:"100%",objectFit:"contain"}}/></div><b>ZOE FAMILY HUB</b></div>
-                <div className="logo-preview-footer"><span>FOOTER</span><div><img src={source} alt="Footer size preview" style={mode==="fit"?{objectFit:"contain"}:{objectFit:"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div></div>
+                <div className="logo-preview-header"><span>HEADER</span><div style={{width:ratio===null?"150px":Math.min(150,48*(ratio||1))+"px"}}><img src={source} alt="Header size preview" style={{width:"100%",height:"100%",objectFit:mode==="fit"?"contain":"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div><b>ZOE FAMILY HUB</b></div>
+                <div className="logo-preview-footer"><span>FOOTER</span><div style={{width:ratio===null?"150px":Math.min(150,48*(ratio||1))+"px"}}><img src={source} alt="Footer size preview" style={{width:"100%",height:"100%",objectFit:mode==="fit"?"contain":"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div></div>
               </div>
               <button className="admin-view-site logo-save-button" disabled={saving||uploading} onClick={()=>void uploadAndSave()}>{uploading||saving?"Preparing and saving…":"Prepare logo & apply across website"}</button>
             </div>
