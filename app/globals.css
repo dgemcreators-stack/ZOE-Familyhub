@@ -646,3 +646,143 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .lecturer-public-grid h3{margin:8px 0;color:var(--navy)}
 .lecturer-public-grid p{font-size:13px;line-height:1.7}
 @media(max-width:650px){.institution-post-grid,.lecturer-public-grid{grid-template-columns:1fr}.cms-image-placeholder{min-height:210px}}
+
+
+/* ZOE FAMILY HUB — unified typography, spacing and alignment pass */
+:root {
+  --type-display: clamp(2.35rem, 5vw, 4.25rem);
+  --type-page-title: clamp(2rem, 4vw, 3.25rem);
+  --type-section-title: clamp(1.7rem, 3.2vw, 2.65rem);
+  --type-card-title: clamp(1.1rem, 1.8vw, 1.35rem);
+  --type-body: 1rem;
+  --type-small: .875rem;
+  --type-label: .75rem;
+}
+html { font-size: 16px; }
+body {
+  font-size: var(--type-body);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+h1,h2,h3,h4,h5,h6 { text-wrap: balance; }
+p,li { text-wrap: pretty; }
+.editorial-hero h1 {
+  font-size: var(--type-display);
+  line-height: 1.08;
+  max-width: 13ch;
+  margin: 0 0 1.25rem;
+}
+.editorial-lede {
+  font-size: clamp(.98rem, 1.25vw, 1.075rem);
+  line-height: 1.8;
+  max-width: 58ch;
+  margin: 0;
+}
+.hero-pretitle,.eyebrow {
+  font-size: var(--type-label);
+  line-height: 1.45;
+  letter-spacing: .14em;
+}
+.hero-actions { gap: 1rem 1.5rem; }
+.button-text-light,.button-text-dark,.nav-cta,.button-gold,.button-outline {
+  font-size: .75rem;
+  line-height: 1.35;
+  letter-spacing: .08em;
+}
+.section-intro-row {
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.section-intro-row h2,.about-editorial-copy h2,.closing-inner h2 {
+  font-size: var(--type-section-title);
+  line-height: 1.14;
+  max-width: 17ch;
+  margin: .75rem 0 0;
+}
+.section-intro-row>p,.about-editorial-copy p,.closing-inner p {
+  font-size: var(--type-body);
+  line-height: 1.8;
+  max-width: 62ch;
+}
+.expression-grid h3,.institution-copy h3,.principle-grid h3 {
+  font-size: var(--type-card-title);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.expression-grid p,.institution-copy p,.principle-grid p {
+  font-size: var(--type-small);
+  line-height: 1.75;
+}
+.announcement-items h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.announcement-items p { font-size: var(--type-small); line-height: 1.7; }
+.page-hero { padding: clamp(3rem, 6vw, 5rem) 0; }
+.page-hero h1,.zesolam-hero h1 {
+  font-size: var(--type-page-title);
+  line-height: 1.12;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.page-hero p,.zesolam-lede {
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 62ch;
+}
+.section-heading h2,.content-copy h2,.about-page-intro h2,.about-principles h2 {
+  font-size: var(--type-section-title);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.section-heading p,.content-copy p,.content-copy li,.about-page-intro p {
+  font-size: var(--type-body);
+  line-height: 1.8;
+}
+.cards .card h3,.institution-post-grid h3,.lecturer-public-grid h3 {
+  font-size: var(--type-card-title);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.cards .card p,.institution-post-grid p,.lecturer-public-grid p {
+  font-size: var(--type-small);
+  line-height: 1.75;
+}
+.site-footer h4 { font-size: 1rem; line-height: 1.4; }
+.site-footer p,.site-footer a { font-size: var(--type-small); line-height: 1.75; }
+.footer-bottom { font-size: .6875rem; line-height: 1.5; }
+.admin-main { font-size: .9375rem; line-height: 1.6; }
+.admin-topbar h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.2; }
+.admin-section-heading h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.3; }
+.admin-stat p,.admin-management-card p { font-size: .8125rem; line-height: 1.65; }
+.admin-stat strong { font-size: 1.85rem; line-height: 1.2; }
+.admin-management-card h3 { font-size: 1.2rem; line-height: 1.35; }
+.admin-nav-item { font-size: .8125rem; line-height: 1.4; }
+.admin-notice { font-size: .8125rem; line-height: 1.7; }
+.contact-box h2,.apply-form h2 { font-size: clamp(1.55rem, 2.6vw, 2rem)!important; line-height: 1.2!important; }
+.contact-box label,.apply-form label { font-size: .8125rem; line-height: 1.4; }
+.contact-box input,.contact-box textarea,.apply-form input,.apply-form textarea {
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.institution-post-grid article,.lecturer-public-grid article { min-width: 0; }
+.institution-post-grid h3,.lecturer-public-grid h3 { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  body { font-size: .9375rem; }
+  .editorial-hero h1 { font-size: clamp(2.35rem, 9vw, 3.35rem); line-height: 1.08; max-width: 15ch; }
+  .editorial-lede,.page-hero p,.zesolam-lede { font-size: .9375rem; line-height: 1.75; }
+  .section-intro-row { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem; }
+  .section-intro-row h2,.about-editorial-copy h2,.closing-inner h2 { max-width: 18ch; }
+  .section-intro-row>p { font-size: .9375rem; }
+  .page-hero h1,.zesolam-hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .section-heading h2,.content-copy h2 { font-size: clamp(1.7rem, 7vw, 2.25rem); }
+  .section-heading p,.content-copy p,.content-copy li { font-size: .9375rem; }
+  .admin-topbar h1 { font-size: 1.75rem; }
+}
+@media (max-width: 390px) {
+  .editorial-hero h1 { font-size: 2.25rem; }
+  .page-hero h1,.zesolam-hero h1 { font-size: 1.95rem; }
+  .section-intro-row h2,.about-editorial-copy h2,.closing-inner h2 { font-size: 1.8rem; }
+}
