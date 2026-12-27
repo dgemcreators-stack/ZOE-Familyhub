@@ -844,3 +844,18 @@ p,li { text-wrap: pretty; }
  .logo-preview-header>div,.logo-preview-footer>div{width:108px;height:42px}
  .logo-preview-header b{font-size:9px}
 }
+
+
+/* Admin directional logo positioning */
+.logo-position-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px;border:1px solid #26374d;background:#0b192b;border-radius:10px}
+.logo-position-panel h3{margin:5px 0;font-size:18px;color:#f5f7fa}
+.logo-position-controls{display:flex;flex-direction:column;align-items:center;gap:5px}
+.logo-position-controls>div{display:flex;align-items:center;gap:8px}
+.logo-position-controls button{width:42px;height:38px;border:1px solid #54718f;border-radius:6px;background:#142943;color:#f5f7fa;font-size:20px;cursor:pointer}
+.logo-position-controls button:disabled{opacity:.35;cursor:not-allowed}
+.logo-position-controls span{min-width:100px;text-align:center;color:#aab7c8;font-size:11px;font-variant-numeric:tabular-nums}
+.logo-position-actions{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand-logo-frame{overflow:visible}
+.branding-preview{overflow:visible}
+.branding-preview img{object-fit:contain;max-width:100%}
+@media(max-width:600px){.logo-position-panel{grid-template-columns:1fr}.logo-position-controls{justify-self:center}.logo-position-actions{grid-column:1}}
