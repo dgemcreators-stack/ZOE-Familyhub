@@ -8,7 +8,9 @@ const sections = [
   { title: "Applications", detail: "Review applicant details, update application status and follow up securely.", status: "Live workspace", href: "/admin/applications" },
   { title: "Contact enquiries", detail: "Read website messages and update their follow-up status.", status: "Live inbox", href: "/admin/enquiries" },
   { title: "Programmes", detail: "View the three institutions and their current launch status.", status: "Institution overview", href: "/admin/programmes" },
-  { title: "Publishing studio", detail: "Publish text, images or combined updates to the homepage or any institution.", status: "Content studio", href: "/admin/publishing" },\n  { title: "Lecturers", detail: "Add lecturer profiles, biographies and photographs to institution pages.", status: "People directory", href: "/admin/lecturers" },\n  { title: "Announcements", detail: "Create drafts and publish notices to the public website.", status: "Live publishing", href: "/admin/announcements" },
+  { title: "Publishing studio", detail: "Publish text, images or combined updates to the homepage or any institution.", status: "Content studio", href: "/admin/publishing" },
+  { title: "Lecturers", detail: "Add lecturer profiles, biographies and photographs to institution pages.", status: "People directory", href: "/admin/lecturers" },
+  { title: "Announcements", detail: "Create drafts and publish notices to the public website.", status: "Live publishing", href: "/admin/announcements" },
   { title: "Website content", detail: "Edit homepage, About and ZESOLAM introduction text.", status: "Live editor", href: "/admin/content" }
 ];
 
@@ -45,7 +47,9 @@ export default function AdminPage() {
       <a className="admin-nav-item active" href="#overview">Overview</a>
       <Link className="admin-nav-item" href="/admin/applications">Applications</Link>
       <Link className="admin-nav-item" href="/admin/enquiries">Contact enquiries</Link>
-      <Link className="admin-nav-item" href="/admin/programmes">Institutions</Link>\n      <Link className="admin-nav-item" href="/admin/publishing">Publishing</Link>\n      <Link className="admin-nav-item" href="/admin/lecturers">Lecturers</Link>
+      <Link className="admin-nav-item" href="/admin/programmes">Institutions</Link>
+      <Link className="admin-nav-item" href="/admin/publishing">Publishing</Link>
+      <Link className="admin-nav-item" href="/admin/lecturers">Lecturers</Link>
       <Link className="admin-nav-item" href="/admin/announcements">Announcements</Link>
       <Link className="admin-nav-item" href="/admin/content">Website content</Link>
       <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Secure administrator session<br/><small>Authorised access</small></div>
