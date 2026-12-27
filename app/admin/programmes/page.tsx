@@ -26,7 +26,7 @@ export default function ProgrammesPage() {
   }
   useEffect(()=>{void load();},[]);
 
-  function edit(id:string, field:"name"|"description", value:string) {
+  function edit(id:string, field:"name"|"description"|"status", value:string) {
     setItems(current=>current.map(x=>x.id===id?{...x,[field]:value}:x));
   }
   async function save(item:Institution) {
@@ -56,7 +56,7 @@ export default function ProgrammesPage() {
     </aside>
     <section className="admin-main">
       <header className="admin-topbar"><div><span className="admin-kicker">INSTITUTION MANAGEMENT</span><h1>Programmes</h1></div><div style={{display:"flex",gap:10,flexWrap:"wrap"}}><button className="admin-view-site" onClick={()=>void load()}>Refresh</button><button className="admin-view-site" onClick={()=>void logout()}>Sign out</button></div></header>
-      <div className="admin-notice"><strong>Institution directory</strong><span>Update the institution descriptions and availability shown across the website. The institution order is fixed.</span></div>
+      <div className="admin-notice"><strong>Institution directory</strong><span>Edit each institution name, description and opening status. Open institutions can publish their own news, articles and images.</span></div>
       {error&&<div className="admin-notice" role="alert">{error}</div>}
       {notice&&<div className="admin-notice" role="status">{notice}</div>}
       <section className="admin-section">
@@ -66,7 +66,7 @@ export default function ProgrammesPage() {
             <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"center",flexWrap:"wrap"}}><span className="admin-kicker">INSTITUTION {String(index+1).padStart(2,"0")}</span><small className={item.status==="active"?"status-open":""}>{statusLabel(item.status)}</small></div>
             <label style={{display:"grid",gap:6,marginTop:12}}>Institution name<input value={item.name} maxLength={160} onChange={e=>edit(item.id,"name",e.target.value)} /></label>
             <label style={{display:"grid",gap:6,marginTop:12}}>Public description<textarea rows={3} maxLength={1200} value={item.description} onChange={e=>edit(item.id,"description",e.target.value)} /></label>
-            <div style={{display:"grid",gap:6,marginTop:12}}><span>Availability</span><strong>{item.institution_key==="zesolam"?"Active institution":"Coming soon"}</strong><small>Launch status is fixed until officially changed by the ZOE FAMILY HUB team.</small></div>
+            <label style={{display:"grid",gap:6,marginTop:12}}>Availability<select value={item.status} onChange={e=>edit(item.id,"status",e.target.value)}><option value="active">Open / Active</option><option value="coming_soon">Coming soon / Closed</option></select></label>
             <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",marginTop:16}}><button className="admin-view-site" disabled={saving===item.id||!item.name.trim()} onClick={()=>void save(item)}>{saving===item.id?"Saving…":"Save changes"}</button><Link className="admin-view-site" href={item.institution_key==="zesolam"?"/zesolam":item.institution_key==="fellowship"?"/fellowship":"/ministry"}>View public page ↗</Link></div>
           </article>)}</div>}
       </section>
