@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getPublicBranding } from "../lib/public-content";
+import { getPublicBranding } from "../lib/brand-settings";
 
 export default async function SiteLogo({ subtitle = "FAMILY HUB" }: { subtitle?: string }) {
   const { logoUrl } = await getPublicBranding();
