@@ -13,11 +13,11 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container nav">
-        <Link href="/" className="brand" aria-label="ZOE FAMILY HUB home">
+        <Link href="/" className="brand" aria-label="ZESOLAM FAMILY HUB home">
           <span className="brand-mark">Z</span>
           <span className="brand-name">
-            ZOE FAMILY HUB
-            <span>LEARNING · GROWTH · PURPOSE</span>
+            ZESOLAM
+            <span>FAMILY HUB</span>
           </span>
         </Link>
 
