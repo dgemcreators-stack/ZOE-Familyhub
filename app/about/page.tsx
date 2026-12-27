@@ -14,7 +14,7 @@ export default async function AboutPage() {
       <p>{intro} The Hub brings together Zoe Experience School of Love and Marriage, Zoe Experience Fellowship and Zoe Experience School of Ministry: distinct expressions connected by a shared commitment to learning, character, relationships and service.</p>
     </div></section>
     <section className="about-editorial">
-      <div className="about-editorial-image"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="A community sharing time and conversation outdoors" /></div>
+      <div className="about-editorial-image"><div className="cms-image-placeholder" aria-label="Upload an About image from administration" /></div>
       <div className="about-editorial-copy"><div className="eyebrow">Our approach</div><h2>Growth that reaches beyond the classroom.</h2><p>We believe learning is most meaningful when it shapes everyday choices, strengthens relationships and equips people to contribute with integrity. Our approach brings understanding, personal formation and community into one shared journey.</p></div>
     </section>
     <section className="section about-principles"><div className="container">
