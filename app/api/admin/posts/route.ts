@@ -16,7 +16,7 @@ export async function POST(req:Request) {
  const title=typeof b.title==="string"?b.title.trim().slice(0,180):""; const body=typeof b.body==="string"?b.body.trim().slice(0,10000):""; const image_url=typeof b.image_url==="string"?b.image_url.slice(0,2000):"";
  if(placement==="institution"&&!key)return NextResponse.json({error:"Choose an institution."},{status:400});
  if(!title&&!body&&!image_url)return NextResponse.json({error:"Add text or an image before saving."},{status:400});
- const {data,error}=await a.supabase.from("hub_posts").insert({placement,institution_key:key,title,body,image_url,status:"draft"}).select("*").single();
+ const {data,error}=await a.supabase.from("hub_posts").insert({placement,institution_key:key,title,body,image_url,status:b.status==="published"?"published":"draft"}).select("*").single();
  if(error)return NextResponse.json({error:"Post could not be saved. Check CMS setup."},{status:500}); return NextResponse.json({post:data},{status:201});
  } catch{return NextResponse.json({error:"Invalid request."},{status:400});}
 }
