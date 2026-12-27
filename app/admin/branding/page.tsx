@@ -158,7 +158,7 @@ export default function BrandingPage() {
                 <span className="logo-safe-guide" aria-hidden="true"></span>
               </div>
               <div className="logo-controls">
-                <label>Zoom <output>{zoom.toFixed(2)}×</output><input type="range" min="1" max="3" step=".01" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/></label>
+                <label>Zoom <output>{zoom.toFixed(2)}×</output><input type="range" min="1" max="3" step=".01" value={zoom} disabled={mode==="fit"} onChange={e=>setZoom(Number(e.target.value))}/></label>
                 {mode!=="fit" && <>
                   <label>Horizontal position <output>{horizontal}%</output><input type="range" min="0" max="100" value={horizontal} onChange={e=>setHorizontal(Number(e.target.value))}/></label>
                   <label>Vertical position <output>{vertical}%</output><input type="range" min="0" max="100" value={vertical} onChange={e=>setVertical(Number(e.target.value))}/></label>
@@ -166,7 +166,7 @@ export default function BrandingPage() {
               </div>
               <div className="logo-output-preview">
                 <span className="admin-kicker">02 / LIVE WEBSITE SIZE PREVIEW</span>
-                <div className="logo-preview-header"><span>HEADER</span><div>{/* preview uses same contain sizing as site */}<img src={source} alt="Header size preview" style={mode==="fit"?{objectFit:"contain"}:{objectFit:"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div><b>ZOE FAMILY HUB</b></div>
+                <div className="logo-preview-header"><span>HEADER</span><div>{/* preview uses same contain sizing as site */}<img src={source} alt="Header size preview" style={{width:"auto",height:"100%",maxWidth:"100%",objectFit:"contain"}}/></div><b>ZOE FAMILY HUB</b></div>
                 <div className="logo-preview-footer"><span>FOOTER</span><div><img src={source} alt="Footer size preview" style={mode==="fit"?{objectFit:"contain"}:{objectFit:"cover",objectPosition:horizontal+"% "+vertical+"%",transform:"scale("+zoom+")"}}/></div></div>
               </div>
               <button className="admin-view-site logo-save-button" disabled={saving||uploading} onClick={()=>void uploadAndSave()}>{uploading||saving?"Preparing and saving…":"Prepare logo & apply across website"}</button>
