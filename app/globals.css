@@ -786,3 +786,19 @@ p,li { text-wrap: pretty; }
   .page-hero h1,.zesolam-hero h1 { font-size: 1.95rem; }
   .section-intro-row h2,.about-editorial-copy h2,.closing-inner h2 { font-size: 1.8rem; }
 }
+
+
+/* Central uploaded logo: proportional, contained and responsive in every shared brand location */
+.brand-logo-frame{width:clamp(42px,4vw,54px);height:clamp(42px,4vw,54px);display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
+.brand-logo-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;max-width:100%;max-height:100%}
+.footer-brand-column .brand-logo-frame{width:58px;height:58px}
+.branding-manager{display:grid;gap:18px;max-width:760px}
+.branding-help{margin:0;color:#aab7c8;font-size:13px;line-height:1.75}
+.branding-preview{min-height:190px;display:flex;align-items:center;justify-content:center;padding:26px;background:#071426;border:1px solid #26374d;overflow:hidden}
+.branding-preview img{display:block;max-width:min(100%,520px);max-height:150px;width:auto;height:auto;object-fit:contain}
+.branding-fallback-mark{width:72px;height:72px;border:1px solid #54718f;border-radius:50%;display:grid;place-items:center;color:#aab7c8;font:32px Georgia,serif}
+.branding-upload-label{display:grid;gap:8px;color:#f5f7fa;font-size:13px;font-weight:600}
+.branding-upload-label input{width:100%;padding:12px;background:#071426;border:1px solid #26374d;color:#f5f7fa}
+.branding-upload-label small{color:#aab7c8;font-size:11px;font-weight:400}
+.branding-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.brand-logo-frame{width:40px;height:40px}.footer-brand-column .brand-logo-frame{width:48px;height:48px}.branding-preview{min-height:150px;padding:18px}.branding-preview img{max-height:115px}.branding-actions>*{flex:1 1 100%}}
