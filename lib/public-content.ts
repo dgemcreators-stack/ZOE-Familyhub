@@ -32,13 +32,3 @@ export function getContentText(items: PublicContentItem[], key: string, fallback
   const item = items.find((entry) => entry.content_key === key);
   return item?.body?.trim() || fallback;
 }
-
-export async function getPublicBranding() {
-  try {
-    const supabase = getAdminSupabase();
-    const { data } = await supabase.from("brand_settings").select("logo_url").eq("id", 1).maybeSingle();
-    return { logoUrl: typeof data?.logo_url === "string" ? data.logo_url : "" };
-  } catch {
-    return { logoUrl: "" };
-  }
-}
