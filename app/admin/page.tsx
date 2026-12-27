@@ -11,7 +11,8 @@ const sections = [
   { title: "Publishing studio", detail: "Publish text, images or combined updates to the homepage or any institution.", status: "Content studio", href: "/admin/publishing" },
   { title: "Lecturers", detail: "Add lecturer profiles, biographies and photographs to institution pages.", status: "People directory", href: "/admin/lecturers" },
   { title: "Announcements", detail: "Create drafts and publish notices to the public website.", status: "Live publishing", href: "/admin/announcements" },
-  { title: "Website content", detail: "Edit homepage, About and ZESOLAM introduction text.", status: "Live editor", href: "/admin/content" }
+  { title: "Website content", detail: "Edit homepage, About and ZESOLAM introduction text.", status: "Live editor", href: "/admin/content" },
+  { title: "Logo & branding", detail: "Upload one official logo and apply it across the website header and footer.", status: "Shared brand settings", href: "/admin/branding" }
 ];
 
 export default function AdminPage() {
@@ -52,6 +53,7 @@ export default function AdminPage() {
       <Link className="admin-nav-item" href="/admin/lecturers">Lecturers</Link>
       <Link className="admin-nav-item" href="/admin/announcements">Announcements</Link>
       <Link className="admin-nav-item" href="/admin/content">Website content</Link>
+      <Link className="admin-nav-item" href="/admin/branding">Logo & branding</Link>
       <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Secure administrator session<br/><small>Authorised access</small></div>
     </aside>
     <section className="admin-main">
